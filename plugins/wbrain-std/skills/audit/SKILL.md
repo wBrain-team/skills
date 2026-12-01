@@ -23,7 +23,7 @@ Caminhos relativos à pasta desta skill (`${CLAUDE_PLUGIN_ROOT}/skills/audit/`):
 - `../shared/subagentes.md`, `../shared/snaps-lint.md`, `../shared/rastreabilidade.md`, `../shared/tdd-e-cobertura.md`, `../shared/ambiente-docker.md`, `../shared/commits.md`: regras comuns do kit.
 - `../snaps/guia-de-escrita.md`: como escrever snaps.
 - `bash ${CLAUDE_PLUGIN_ROOT}/skills/shared/scripts/check-doc-links.sh [caminho...]` e `snaps-coverage.sh [snap...]`: links quebrados e relação snap → testes.
-- `../tuning/review.md`: base do revisor da etapa 6.
+- `../shared/revisao.md`: base do revisor da etapa 6.
 
 ## Regras transversais (valem em todas as etapas)
 

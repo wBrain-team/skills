@@ -19,7 +19,8 @@ Caminhos relativos à pasta desta skill (`${CLAUDE_PLUGIN_ROOT}/skills/loop/`):
 - `../shared/subagentes.md`, `../shared/snaps-lint.md`, `../shared/rastreabilidade.md`: regras comuns do kit.
 - `../snaps/guia-de-escrita.md`: como escrever snaps.
 - `../design-system/novo-componente.md`: roteiro para pensar um componente novo.
-- `../tuning/review.md`: guia do subagente revisor (etapa 8).
+- `../shared/revisao.md`: guia do subagente revisor (etapa 8).
+- `../shared/execucao.md`: motor de execução (etapas 6 a 9), comum com a tuning.
 - `../shared/tdd-e-cobertura.md`: TDD estrito e cobertura, com `docs/` como lei (etapas 6, 8 e 9).
 - `../shared/ambiente-docker.md`: verificação e montagem do ambiente Docker (etapa 5), e padrão de `node_modules` em volume.
 - `bash ${CLAUDE_PLUGIN_ROOT}/skills/shared/scripts/check-doc-links.sh [caminho...]`: links internos quebrados em `docs/` e `snaps/`.
@@ -64,7 +65,7 @@ Use o modelo em `templates/state.md`. A pasta `.std/` fica fora do git. Atualize
 - Siga `docs/guidelines/tdd.md`, `docs/testing/` (a partir de `testing.md`) e `docs/guidelines/agent-behavior.md` (Docker, sem instalar dependências na máquina local, fixtures/factories, isolamento do banco).
 - Na implementação, rode só testes **pontuais** (um arquivo ou um teste). A **suíte completa** roda só na etapa 8.
 - **Testes sempre em série:** só o principal, ou um único subagente por vez, roda testes.
-- Limites: até **10** tentativas no mesmo teste pontual e até **5** rodadas na suíte completa. Ao atingir um limite, pare, registre `status: bloqueado` e reporte o que foi tentado, a falha e as hipóteses; o tutor decide se continua ou orienta.
+- Limites de tentativas: os de `../shared/execucao.md` (10 por teste pontual, 5 na suíte completa); ao atingir um, pare, registre `status: bloqueado` e reporte.
 
 ## 0. Guarda de branch
 
@@ -120,11 +121,7 @@ Apresente o resumo com `templates/plan-summary.md`, registre `status: aguardando
 
 ## 6. Implementação
 
-Ciclo por tarefa: **teste vermelho → implementação mínima → teste verde → refactor**, com testes pontuais.
-
-- **Sequenciais:** o principal dispara um subagente `general-purpose` por tarefa (ou implementa, se for trivial), que pode rodar os testes pontuais dela.
-- **Paralelizáveis:** subagentes `general-purpose` em paralelo com `isolation: "worktree"`, primeiro só os testes e depois só a implementação, **sem rodar testes**; o principal integra e roda os testes pontuais um por vez (vermelho, depois verde). Conflito não trivial → refaça a tarefa em sequência.
-- O prompt de cada subagente traz a tarefa, os arquivos, as regras de `docs/`, o comando de teste e se pode rodá-lo. Nunca dois subagentes no mesmo arquivo. Retorno: arquivos alterados, testes e resultado, pendências.
+Siga `../shared/execucao.md`, seção 1 (ciclo TDD, sequenciais e paralelizáveis, limites de tentativas).
 - Marque cada tarefa no estado ao concluir e **passe direto para a próxima**, sem esperar o tutor. Ao fim das tarefas, siga para a etapa 7 e depois 8 e 9 sem pausa.
 - Ambiguidade nova que **mude comportamento** e não se resolva por `docs/`, `snaps/` ou pelo plano aprovado → pare e pergunte ao tutor (ver "Após o aceite, execute até o fim"). Qualquer outra dúvida vira premissa registrada.
 
@@ -132,20 +129,17 @@ Ciclo por tarefa: **teste vermelho → implementação mínima → teste verde �
 
 Ao fim de cada tarefa ou grupo, aplique o mapa de documentação do plano:
 - **`snaps/`**: descreva o comportamento entregue, seguindo `../shared/snaps-lint.md` e `../snaps/guia-de-escrita.md` (presente, testável, um assunto por arquivo, alcançável a partir de `snaps/snaps.md`).
-- **`docs/`**: registre o que é técnico; decisões relevantes viram ADR em `docs/decisions/`, registrado em `decisions.md`. Mantenha índices e links **Veja também**.
+- **`docs/`**: siga `../shared/execucao.md`, seção 2 (técnico, ADR, índices, links).
 - **Anti-drift:** peça a um subagente `Explore` que procure em `snaps/` e `docs/` trechos que a mudança tornou falsos (comportamento, nomes, rotas, valores) e corrija-os.
-- Rode `bash ${CLAUDE_PLUGIN_ROOT}/skills/shared/scripts/check-doc-links.sh docs snaps` e corrija links quebrados.
 
 ## 8. Validação e revisão
 
-1. Rode a **suíte completa** e o lint uma única vez (`make test`, testes de frontend se existirem, `make lint`). Falhas → corrija com testes pontuais e rode a suíte de novo no fim (limite de 5 rodadas). Em seguida rode a **cobertura** definida em `docs/` (`make test-coverage` e o equivalente do frontend, se existir) e compare com os mínimos (`../shared/tdd-e-cobertura.md`, seção 3); abaixo do mínimo → escreva os testes que faltam (conta nas 5 rodadas).
-2. Dispare um subagente `general-purpose` **somente leitura** (sem editar nem commitar) com o resumo da etapa 2, o plano e a instrução de seguir `../tuning/review.md`, comparando o pedido aprovado com o diff de código, testes, `snaps/` e `docs/`. Bloqueantes → corrija, rode a suíte e faça **uma** nova revisão. Sugestões baratas e no escopo → aplique; as demais vão para o relatório.
+1. Siga `../shared/execucao.md`, seção 3 (suíte completa, lint, cobertura, validação visual quando houver interface).
+2. Siga a seção 4, passando ao revisor o resumo da etapa 2 e o plano; ele compara o pedido aprovado com o diff de código, testes, `snaps/` e `docs/`.
 
 ## 9. Commits e relatório
 
-- Commite só na branch atual, seguindo `../shared/commits.md` (formato, idioma do tutor, granularidade) e `docs/guidelines/git.md` do projeto, em commits granulares. Nunca use `--no-verify` nem faça push sem pedido.
-- Atualize o estado: `status: concluído` e `commit de conclusão: <hash>`.
-- Relatório curto: o que mudou por camada, testes e resultado da suíte, **evidência de TDD e números de cobertura** (`../shared/tdd-e-cobertura.md`, seção 4), `snaps/` e `docs/` atualizados, commits, premissas e **próximas fatias** sugeridas. Peça ao tutor que avalie a entrega.
+Siga `../shared/execucao.md`, seção 5. Acrescente ao relatório `snaps/` e `docs/` atualizados e as **próximas fatias** sugeridas, e peça ao tutor que avalie a entrega.
 
 ## 10. Ajustes pós-entrega
 

@@ -64,7 +64,7 @@ Para os bloqueantes, **não** use `AskUserQuestion` e **não** aceite decisões 
 - `../shared/snaps-lint.md`: regras de escrita dos snaps, usadas no lint da etapa 2.
 - `../shared/tdd-e-cobertura.md`: TDD estrito e cobertura, com `docs/` como lei (etapas 7, 9 e 11).
 - `../shared/ambiente-docker.md`: verificação e montagem do ambiente Docker (etapas 3 e 5), e padrão de `node_modules` em volume.
-- `review.md`: guia do subagente revisor (etapa 10).
+- `../shared/execucao.md` e `../shared/revisao.md`: motor de execução (etapas 7 a 11) e guia do subagente revisor.
 - `templates/state.md` e `../shared/templates/plan-summary.md`: modelos do arquivo de estado e do resumo de aprovação do plano.
 - `preflight.sh --base <ref>`: compara contra outra base (ex.: commit de conclusão da tuning anterior); a saída inclui `fingerprint` e o caminho do arquivo de `state`.
 
@@ -86,10 +86,7 @@ Use o modelo em `templates/state.md`. Preencha os campos de status conforme o mo
 - **Testes sempre em série:** nunca rode duas execuções de teste ao mesmo tempo (agentes diferentes compartilham o Docker e o banco de teste). Só o principal, ou um único subagente por vez, roda testes.
 
 ### Limites de tentativas
-- **Mesmo teste pontual:** até **10** tentativas de correção dentro de uma tarefa.
-- **Suíte completa:** até **5** rodadas de correção (incluindo as que vêm da revisão na etapa 10).
-
-Ao atingir um limite: pare, registre `status: bloqueado` no arquivo de estado e reporte ao tutor o que foi tentado, a falha atual e as hipóteses. O tutor pode pedir que o agente **continue tentando** (vale um novo ciclo do mesmo limite) ou dar **orientações técnicas** sobre a implementação. Essa é a única exceção à regra de não aceitar respostas em texto: se a orientação mudar comportamento ou regra de negócio, ela precisa ir para o snap. Registre a orientação no arquivo de estado.
+Valem os de `../shared/execucao.md` (10 por teste pontual, 5 na suíte completa). Ao atingir um limite, siga o procedimento de lá. Aqui, a orientação técnica do tutor é a única exceção à regra de não aceitar respostas em texto; se ela mudar comportamento ou regra de negócio, precisa ir para o snap.
 
 ## 0. Guarda de branch (obrigatória)
 
@@ -209,47 +206,23 @@ Ao retomar com o mesmo fingerprint e o plano já aprovado, não pergunte de novo
 
 ## 7. Implementação
 
-Ciclo por tarefa: **teste vermelho → implementação mínima → teste verde → refactor**, rodando só os testes pontuais da tarefa. Todo teste de regra de negócio nasce com o marcador `snap:`.
-
-**Tarefas sequenciais:** o agente principal implementa, ou dispara um único subagente `general-purpose` que pode rodar os testes pontuais da tarefa.
-
-**Tarefas paralelizáveis:** edição em paralelo, testes em série. Para cada lote:
-1. **Testes:** dispare um subagente `general-purpose` por tarefa, em paralelo, com `isolation: "worktree"`, para escrever **só os testes**, sem rodá-los. Ao final, o principal integra os worktrees na branch e roda os testes pontuais de cada tarefa, um por vez, confirmando que **falham** (vermelho).
-2. **Implementação:** dispare de novo um subagente por tarefa, em paralelo e em worktree, para escrever a implementação, sem rodar testes. O principal integra e roda os testes pontuais, um por vez, até ficarem **verdes**.
-3. Conflito na integração → resolva se for trivial; senão, refaça a tarefa de forma sequencial.
-
-O prompt de cada subagente traz a tarefa, os arquivos envolvidos, as regras de `docs/` aplicáveis, o comando de teste pontual e se ele pode ou não rodar testes. Nunca dois subagentes no mesmo arquivo. Retorno exigido: arquivos alterados, testes rodados e resultado (se rodou), pendências ou dúvidas.
+Siga `../shared/execucao.md`, seção 1 (ciclo TDD, tarefas sequenciais e paralelizáveis, limites de tentativas). Todo teste de regra de negócio nasce com o marcador `snap:`.
 - Ao concluir cada tarefa, marque o checkbox no arquivo de estado e registre o resultado do teste pontual.
 - Se surgir uma ambiguidade durante a implementação → **guarda de ambiguidade** (classifique: tolerável vira premissa, bloqueante para).
 
 ## 8. Documentação
 
-Ao longo da implementação (ao fim de cada tarefa ou grupo de tarefas), revise `docs/` e registre, atualize, altere ou remova o que for relevante, criando novos arquivos se for preciso:
-- mantenha os índices (`docs/docs.md` e o índice de cada pasta) e os links **Veja também** coerentes;
-- para decisões técnicas relevantes, crie um ADR em `docs/decisions/` no formato e na numeração dos existentes e registre-o em `docs/decisions/decisions.md`;
-- não deixe docs descrevendo comportamento que não existe mais;
-- ao terminar, rode `bash ${CLAUDE_PLUGIN_ROOT}/skills/shared/scripts/check-doc-links.sh docs snaps` e corrija os links quebrados.
+Siga `../shared/execucao.md`, seção 2 (`docs/`, índices, ADR, links). `snaps/` não é tocado (regra transversal desta skill).
 
 ## 9. Validação final
 
-Só agora, com tudo implementado, rode a **suíte completa** uma única vez (`make test`, mais os testes de frontend se existirem) e o lint (`make lint`). Depois rode a **cobertura** definida em `docs/` (`make test-coverage` e o equivalente do frontend, se existir) e compare com os mínimos (`../shared/tdd-e-cobertura.md`, seção 3); abaixo do mínimo → escreva os testes que faltam (conta nas 5 rodadas).
-- Se algo falhar → corrija usando testes pontuais e rode a suíte completa de novo só no fim. Respeite o limite de 5 rodadas.
-
-**Validação visual (só se a mudança toca interface):** com verde, cobertura e lint, e **se `PW_TEST_CONNECT_WS_ENDPOINT` existir**, ela é **obrigatória**. Siga `docs/guidelines/visual-validation.md` e `docs/testing/visual.md` (ambiente: `../shared/ambiente-docker.md`, seção 4; a versão do Playwright disponível vem de `PLAYWRIGHT_VERSION`, e o cliente deve usar exatamente ela): gere o mínimo de capturas (`make screenshot ...`), **olhe as imagens** (poucas: você abre; muitas: triagem por subagente e você abre as suspeitas, conforme `visual-validation.md`), leia os sinais, corrija (com teste antes se for comportamento) e gere de novo. Sem o ambiente, diga no relatório que **não foi possível**; nunca finja. Cite o que verificou (rotas, fluxos, temas, tamanhos) e o que **não** verificou.
-- **Jornadas E2E** (`make e2e`) são raras e reprovam de verdade; cada uma é ligada a um snap (`// snap: snaps/<caminho>.md` na primeira linha). **Criar uma jornada exige aprovação do tutor**; se cabe num teste unitário, não é jornada.
+Siga `../shared/execucao.md`, seção 3: suíte completa uma única vez, lint, cobertura contra os mínimos de `docs/` e, se a mudança toca interface, a validação visual (com a ressalva obrigatória de dizer no relatório o que não foi possível verificar). Respeite o limite de 5 rodadas.
 
 ## 10. Revisão independente (subagente revisor)
 
-Dispare um subagente `general-purpose` **somente leitura** (instrua-o a não editar arquivos nem fazer commits) com: a base do preflight, o resumo da modificação, o plano do arquivo de estado e a instrução de seguir `${CLAUDE_PLUGIN_ROOT}/skills/tuning/review.md`. O revisor compara o diff de `snaps/` com o diff de código, testes e docs, e devolve os achados no formato do guia.
-
-- Achados **bloqueantes** → corrija (testes pontuais), rode a suíte completa de novo e dispare **uma** nova revisão. Se ainda houver bloqueantes, pare e reporte ao tutor.
-- Achados **sugestões** → aplique se forem baratos e dentro do escopo; senão, liste-os no relatório final.
+Siga `../shared/execucao.md`, seção 4, passando ao revisor: a base do preflight, o resumo da modificação e o plano do arquivo de estado. O revisor compara o diff de `snaps/` com o diff de código, testes e docs.
 - Se o revisor apontar ambiguidade ou conflito **bloqueante** no snap → **guarda de ambiguidade**. Observações de snap viram premissas no relatório final.
 
 ## 11. Commits e relatório
 
-- Commite apenas na branch atual (nunca na branch base).
-- Siga `../shared/commits.md` (formato, idioma do tutor, granularidade) e `docs/guidelines/git.md` do projeto. Faça commits granulares, um por tarefa coerente.
-- Nunca use `--no-verify` e não faça push sem pedido.
-- Ao terminar, atualize o arquivo de estado: `status: concluído` e `commit de conclusão: <hash do HEAD>`.
-- Relatório final curto: o que mudou (por camada), testes criados/alterados e resultado da suíte, **evidência de TDD (vermelho confirmado) e números de cobertura** contra o mínimo (`../shared/tdd-e-cobertura.md`, seção 4), docs atualizados, commits feitos e **premissas assumidas** (com a sugestão de ajuste no snap para o tutor).
+Siga `../shared/execucao.md`, seção 5. Acrescente ao relatório as **premissas assumidas**, com a sugestão de ajuste no snap para o tutor.

@@ -54,7 +54,7 @@ Recebe um grupo de achados de prioridade alta, cada um com `caminho:linha`. **Te
 
 ## Revisor (etapa 6)
 
-Siga a base de `${CLAUDE_PLUGIN_ROOT}/skills/tuning/review.md` (cético, somente leitura), com estas verificações, sobre `git diff <base-da-branch>`:
+Siga a base de `${CLAUDE_PLUGIN_ROOT}/skills/shared/revisao.md` (cético, somente leitura), com estas verificações, sobre `git diff <base-da-branch>`:
 
 1. **Comportamento preservado.** Nenhuma mudança de comportamento observável: assinaturas públicas, contratos de API, mensagens, ordem, valores de retorno, efeitos colaterais. Qualquer mudança fora dos itens aprovados é **bloqueante**.
 2. **Itens aprovados.** Cada item aprovado foi feito por completo (todos os pontos de uso migrados) e nada além deles foi tocado.
@@ -63,4 +63,4 @@ Siga a base de `${CLAUDE_PLUGIN_ROOT}/skills/tuning/review.md` (cético, somente
 5. **Segurança.** A correção fecha o problema sem abrir outro (a checagem nova cobre todos os caminhos de acesso ao recurso, não só o citado), não introduz segredo, não enfraquece validação existente e tem teste que **falha sem a correção** (caso negativo: acesso negado, entrada maliciosa rejeitada).
 6. **`snaps/` e `docs/`.** Snaps alterados seguem o lint e **não mudaram comportamento** (só forma, ou descrição de comportamento já existente); índices e links coerentes; nenhuma divergência resolvida sem item de `decisão` aprovado.
 
-Retorno, até ~30 linhas, no formato do `review.md`: `[bloqueante|sugestão] [escopo|testes|cobertura|docs|snap|risco|segurança] caminho:linha — problema — correção sugerida`, ou `OK`.
+Retorno, até ~30 linhas, no formato do `revisao.md`: `[bloqueante|sugestão] [escopo|testes|cobertura|docs|snap|risco|segurança] caminho:linha — problema — correção sugerida`, ou `OK`.

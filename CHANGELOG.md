@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.1
+- Novo `shared/execucao.md`: motor comum de execução da `tuning` (etapas 7 a 11) e da `loop` (etapas 6 a 9) — ciclo TDD, tarefas sequenciais e paralelas em worktree, limites de tentativas, documentação técnica, validação final (suíte, cobertura, visual), revisão independente, commits e relatório. As duas skills passam a referenciá-lo e mantêm só o que é específico (a `tuning` não toca `snaps/`; a `loop` descreve o entregue e caça drift).
+- `tuning/review.md` passa a `shared/revisao.md` (usado por `tuning`, `loop` e `audit`).
+- Refatoração sem mudança de comportamento. Sem migração para projetos existentes.
+
 ## 0.14.0
 - Nova skill `audit` (`/wbrain-std:audit`): auditoria periódica de qualidade, cara e pontual (fim de sprint, revisão geral). Divide o projeto em fatias (`scripts/inventario.sh`) e varre com subagentes `Explore` em ondas: segurança (endpoints sem proteção ou sem checagem de dono, validação frágil, injeção/XSS, vazamento de segredos e dados, dependências vulneráveis; correção que muda quem acessa o quê vira decisão do tutor), duplicação, funções e classes com responsabilidade demais, performance, testes inúteis ou repetidos e aderência a `docs/` (onda A, por fatia); convergência e reaproveitamento entre fatias a partir de catálogos de padrões (onda B); cobertura e estilo de `snaps/` e `docs/` (lint completo, índices, links, rastreabilidade).
 - Entrega um relatório em `.std/audit/` com plano prioritário, plano de baixa prioridade, decisões para o tutor e pontos positivos; achados de prioridade alta passam por verificação adversarial. Só leitura até a aprovação do tutor; com ela, executa em branch própria, com rede de testes verdes antes de refatorar, linha de base de suíte/cobertura, revisor independente e commits granulares. Corrige `docs/` e a forma de `snaps/`; divergência snap × código vira decisão do tutor, nunca é resolvida sozinha. Bugs achados vão para a `loop`/`tuning`.
