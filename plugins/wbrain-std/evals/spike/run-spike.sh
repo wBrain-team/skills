@@ -14,7 +14,7 @@ declare -A pedido=(
  [feature-frete-gratis]='pedidos com total acima de R$ 200,00 têm frete grátis; nos demais o frete continua R$ 15,00.'
  [refactor-frete]='extrair o cálculo do frete para uma função calcular_frete(total) em app/frete.py, sem mudar nenhum comportamento.'
 )
-printf 'variante\tcenario\tcusto_usd\tturnos\tsnaps_alterados\ttestes_alterados\tsnaps_sem_teste\tpytest\tdrift_juiz\n' > "$tmp/resultado.tsv"
+printf 'variante\tcenario\tcusto_usd\tturnos\tsnaps_alterados\ttestes_alterados\tsnaps_sem_teste\tdrift_juiz\n' > "$tmp/resultado.tsv"
 for c in "${cenarios[@]}"; do
  for v in A B; do
   pl=$plugin; [ $v = B ] && pl="$tmp/plugin-b"
