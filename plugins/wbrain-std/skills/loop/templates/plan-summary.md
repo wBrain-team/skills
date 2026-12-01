@@ -20,4 +20,4 @@ Snaps: <arquivos a criar/editar/remover>
 Docs: <arquivos a criar/editar/remover; ADR novo: sim/não>
 Premissas: <lista curta, ou "nenhuma">
 
-Seguir com a implementação?
+Seguir com a implementação? Com o seu ok, executo a fatia inteira (tarefas, docs, validação e commits) sem pausar; só paro se surgir uma dúvida que dependa de você.

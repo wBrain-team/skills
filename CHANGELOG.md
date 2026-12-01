@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.12.2
+- `loop`: o comportamento pós-aceite fica explícito. Com o aceite do plano, o agente executa a fatia inteira (etapas 6 a 9), tarefa por tarefa, sem pedir "posso continuar?" nem esperar o usuário mandar seguir. Só interrompe para perguntar quando há dúvida que dependa de decisão do tutor (ambiguidade que muda comportamento, conflito com `docs/`/`snaps/`, ação destrutiva ou fora do escopo, limite de tentativas); dúvida que o projeto resolve vira premissa registrada. Nova regra transversal "Após o aceite, execute até o fim", reforços nas etapas 5 e 6 e em Limites, e aviso no `templates/plan-summary.md`.
+
 ## 0.12.1
 - Playwright: o ambiente expõe `PLAYWRIGHT_VERSION` com a versão disponível. `shared/ambiente-docker.md` (seção 4), `docs/testing/visual.md`, o README dos esqueletos `e2e`, `tuning` e `design-system` passam a mandar ler a variável e fixar `@playwright/test` exatamente nessa versão (o erro 428 vira só o plano B quando a variável não existe). O serviço `e2e` do compose repassa a variável.
 

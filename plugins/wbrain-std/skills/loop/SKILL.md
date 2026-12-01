@@ -45,6 +45,14 @@ Não leia arquivos grandes no principal quando um subagente pode trazer o resumo
 - **Fallback de baixa colaboração:** se o usuário der respostas curtas ou vagas (uma ou poucas palavras, "não sei", "tanto faz", "pode ser") em duas perguntas, ou disser que não sabe explicar, passe a usar `AskUserQuestion` com opções concretas e viáveis, montadas a partir do que os subagentes descobriram. A opção recomendada vem primeiro, marcada "(Recomendado)". O usuário sempre pode responder "Outro". Se ele voltar a dar respostas ricas, retome as perguntas abertas.
 - **Seja propositivo:** o tutor às vezes descreve uma solução por falta de referência. Se houver um padrão melhor (no projeto, em `docs/` ou na prática do mercado), recomende-o, explique em uma ou duas frases por quê e deixe a decisão com ele.
 
+### Após o aceite, execute até o fim
+O aceite do plano (etapa 5) é a **autorização para executar a fatia inteira**: etapas 6 a 9, tarefa por tarefa, sem parar entre elas.
+- **Não peça "posso continuar?"**, não encerre o turno com "próxima tarefa: ..." e não espere o usuário mandar seguir. Concluiu uma tarefa (e atualizou o estado)? Comece a próxima na mesma resposta. Só termina o turno ao entregar o relatório da etapa 9, ou ao parar por uma das exceções abaixo.
+- **Pare apenas para perguntar**, e só quando houver dúvida que dependa de decisão do tutor: ambiguidade que muda comportamento esperado, conflito entre o pedido e `docs/`/`snaps/`, decisão de produto ou arquitetura sem resposta no projeto, ação destrutiva ou fora do escopo aprovado, ou limite de tentativas atingido (`status: bloqueado`).
+- Dúvida que o contexto, `docs/` ou `snaps/` resolvem com segurança **não é motivo de pausa**: adote a premissa, registre-a no estado (seção **Premissas**) e siga; ela aparece no relatório final.
+- Ao perguntar, registre `status: bloqueado` com o motivo, faça **uma** pergunta objetiva (com opções e recomendação, via `AskUserQuestion` quando couber) e, com a resposta, retome de onde parou sem refazer o que já foi feito.
+- Atualizar o estado, rodar testes, acionar subagentes, aplicar a documentação e commitar fazem parte do fluxo e **não pedem confirmação**.
+
 ### Fatiar sempre
 Pedido grande é a principal causa de entrega errada e de contexto inchado. Prefira a **menor fatia que entrega valor**; o resto vira próximas fatias, cada uma em nova conversa. Isso vale mesmo quando o tutor pede tudo de uma vez: proponha o fatiamento e explique o ganho.
 
@@ -108,7 +116,7 @@ Dispare um subagente `Plan` com o resumo da etapa 2, a fatia escolhida e os reto
 
 Ainda na branch base (o tutor recusou a branch na etapa 0)? Peça a branch de novo antes de apresentar o plano; sem ela, entregue o resumo do entendimento e encerre.
 
-Apresente o resumo com `templates/plan-summary.md`, registre `status: aguardando aprovação` e **pare**. Ajustes pedidos pelo tutor voltam para o plano; só siga com um "seguir" claro. Registre `plano aprovado: <data>`.
+Apresente o resumo com `templates/plan-summary.md`, registre `status: aguardando aprovação` e **pare**: este é o **único ponto de espera obrigatório** do fluxo. Ajustes pedidos pelo tutor voltam para o plano; só siga com um "seguir" claro. Registre `plano aprovado: <data>`, `status: em andamento` e **execute da etapa 6 à 9 sem novas pausas**, conforme "Após o aceite, execute até o fim".
 
 ## 6. Implementação
 
@@ -117,7 +125,8 @@ Ciclo por tarefa: **teste vermelho → implementação mínima → teste verde �
 - **Sequenciais:** o principal dispara um subagente `general-purpose` por tarefa (ou implementa, se for trivial), que pode rodar os testes pontuais dela.
 - **Paralelizáveis:** subagentes `general-purpose` em paralelo com `isolation: "worktree"`, primeiro só os testes e depois só a implementação, **sem rodar testes**; o principal integra e roda os testes pontuais um por vez (vermelho, depois verde). Conflito não trivial → refaça a tarefa em sequência.
 - O prompt de cada subagente traz a tarefa, os arquivos, as regras de `docs/`, o comando de teste e se pode rodá-lo. Nunca dois subagentes no mesmo arquivo. Retorno: arquivos alterados, testes e resultado, pendências.
-- Marque cada tarefa no estado ao concluir. Ambiguidade nova que mude comportamento → pergunte ao tutor antes de seguir.
+- Marque cada tarefa no estado ao concluir e **passe direto para a próxima**, sem esperar o tutor. Ao fim das tarefas, siga para a etapa 7 e depois 8 e 9 sem pausa.
+- Ambiguidade nova que **mude comportamento** e não se resolva por `docs/`, `snaps/` ou pelo plano aprovado → pare e pergunte ao tutor (ver "Após o aceite, execute até o fim"). Qualquer outra dúvida vira premissa registrada.
 
 ## 7. Documentação (`snaps/` e `docs/`)
 
@@ -149,3 +158,4 @@ O tutor pode pedir correções e ajustes. Antes de agir, compare o pedido com o 
 - Nunca produza na branch base nem na `main`/`master`. Crie branch só com o ok do tutor.
 - Nada gravado no projeto antes do aceite do plano, exceto `.std/loop/` (e só com a branch definida).
 - Uma fatia por conversa.
+- Depois do aceite do plano, o agente só interrompe o fluxo para tirar dúvida que dependa do tutor; do contrário, vai até o relatório da etapa 9.
