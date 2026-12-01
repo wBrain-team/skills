@@ -1,10 +1,10 @@
 # Padrão de mensagens de commit
 
-Regra única para toda skill que **faz** ou **sugere** um commit (`loop`, `tuning`, `onboard`, `design-system`). O `docs/guidelines/git.md` do projeto é a versão resumida desta regra; em caso de divergência, vale o `git.md` do projeto (ele pode ter sido adaptado).
+Regra única para toda skill que **faz** ou **sugere** um commit (`loop`, `tuning`, `audit`, `onboard`, `design-system`). O `docs/guidelines/git.md` do projeto é a versão resumida desta regra; em caso de divergência, vale o `git.md` do projeto (ele pode ter sido adaptado).
 
 ## Quando commitar
 
-- Só `loop` e `tuning` commitam por conta própria (fazem parte do fluxo, sem pedir confirmação). A `onboard` segue a política de commits combinada na entrevista. `init`, `config`, `snaps` e `design-system` **não** commitam: no máximo sugerem a mensagem, neste padrão.
+- Só `loop`, `tuning` e `audit` commitam por conta própria (fazem parte do fluxo, sem pedir confirmação). A `onboard` segue a política de commits combinada na entrevista. `init`, `config`, `snaps` e `design-system` **não** commitam: no máximo sugerem a mensagem, neste padrão.
 - Nunca na branch base, nunca `--no-verify`, nunca push sem pedido, nunca amend em commit já publicado, nunca arquivos `.env`, segredos ou credenciais.
 - Um commit por tarefa coerente: o código e o teste que o cobre vão juntos; refatoração, docs e snaps que não dependem da tarefa vão em commits próprios.
 
@@ -41,7 +41,7 @@ Todo commit feito ou sugerido por uma skill termina com o trailer `Assisted-by`,
 Assisted-by: wbrain-std:<skill> <versão do plugin>
 ```
 
-- `<skill>` é a que produziu o commit (`loop`, `tuning`, `design-system`, `onboard`). A versão é a do plugin em uso (`plugin.json`), não a `plugin_version` do `.std/config.json`, que pode estar defasada.
+- `<skill>` é a que produziu o commit (`loop`, `tuning`, `audit`, `design-system`, `onboard`). A versão é a do plugin em uso (`plugin.json`), não a `plugin_version` do `.std/config.json`, que pode estar defasada.
 - **Nunca** use `Co-Authored-By`: skill não é coautora e o trailer apareceria como pessoa. Tampouco adicione outras linhas de atribuição de ferramenta.
 - Se o `docs/guidelines/git.md` do projeto desligar o trailer, não o adicione.
 

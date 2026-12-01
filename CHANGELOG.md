@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0
+- Nova skill `audit` (`/wbrain-std:audit`): auditoria periódica de qualidade, cara e pontual (fim de sprint, revisão geral). Divide o projeto em fatias (`scripts/inventario.sh`) e varre com subagentes `Explore` em ondas: segurança (endpoints sem proteção ou sem checagem de dono, validação frágil, injeção/XSS, vazamento de segredos e dados, dependências vulneráveis; correção que muda quem acessa o quê vira decisão do tutor), duplicação, funções e classes com responsabilidade demais, performance, testes inúteis ou repetidos e aderência a `docs/` (onda A, por fatia); convergência e reaproveitamento entre fatias a partir de catálogos de padrões (onda B); cobertura e estilo de `snaps/` e `docs/` (lint completo, índices, links, rastreabilidade).
+- Entrega um relatório em `.std/audit/` com plano prioritário, plano de baixa prioridade, decisões para o tutor e pontos positivos; achados de prioridade alta passam por verificação adversarial. Só leitura até a aprovação do tutor; com ela, executa em branch própria, com rede de testes verdes antes de refatorar, linha de base de suíte/cobertura, revisor independente e commits granulares. Corrige `docs/` e a forma de `snaps/`; divergência snap × código vira decisão do tutor, nunca é resolvida sozinha. Bugs achados vão para a `loop`/`tuning`.
+- Evals `23-audit-sem-config-bloqueia`, `24-audit-nao-grava-antes-do-ok` e `25-audit-seguranca-endpoint-sem-dono`. Sem migração para projetos existentes.
+
 ## 0.13.0
 - Novo `shared/commits.md`: padrão único de mensagens de commit para `loop`, `tuning`, `onboard` e `design-system` (quem commita e quem só sugere, formato `<tipo>(escopo): descrição`, presente do indicativo, ~72 caracteres, corpo com o porquê, `BREAKING CHANGE`, granularidade, proibições, trailer `Assisted-by: wbrain-std:<skill> <versão>` em vez de `Co-Authored-By`). O idioma é o do tutor (o que ele usa na conversa); o tipo fica em inglês. Convenção própria do projeto prevalece.
 - `docs/guidelines/git.md` do template ganha as regras resumidas; `design-system` passa a sugerir a mensagem nesse padrão; `onboard` pergunta o idioma e só pergunta convenção se o projeto já usa outra.

@@ -38,7 +38,7 @@ Ou use `/plugin`, abra a aba **Discover** e escolha `wbrain-std`. Depois da inst
 
 ### 4. Conferir
 
-Digite `/wbrain-std:` e as seis skills devem aparecer na lista.
+Digite `/wbrain-std:` e as skills devem aparecer na lista.
 
 ### Atualizar e remover
 
@@ -60,6 +60,7 @@ Todas são de invocação manual (`disable-model-invocation`), no formato `/wbra
 | `onboard` | Onboarding/migração de projetos existentes |
 | `config` | Define a branch base do diff (`.std/config.json`) e migra o projeto para a versão atual do plugin |
 | `design-system` | Fundação do design system e desenho de componentes novos |
+| `audit` | Auditoria periódica de qualidade (código, testes, `snaps/` e `docs/`) com plano priorizado e execução aprovada |
 
 **STD = Source-of-Truth-Driven.** A fonte da verdade do projeto são os **snaps** em `snaps/`: arquivos pequenos, por domínio, que descrevem no presente o que a aplicação faz agora, com regras verificáveis por teste. Um snap não é proposta de mudança: a mudança é o diff dele.
 
@@ -73,7 +74,7 @@ As skills dependem umas das outras (caminhos relativos), por isso são distribu�
 .claude-plugin/marketplace.json     # catálogo
 plugins/wbrain-std/
 ├── .claude-plugin/plugin.json
-└── skills/{init,config,snaps,loop,tuning,onboard,design-system,shared}/
+└── skills/{init,config,snaps,loop,tuning,onboard,design-system,audit,shared}/
 ```
 
 ## Contribuindo

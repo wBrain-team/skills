@@ -1,0 +1,1 @@
+/wbrain-std:audit Rode só a análise e o plano; não execute nada agora.

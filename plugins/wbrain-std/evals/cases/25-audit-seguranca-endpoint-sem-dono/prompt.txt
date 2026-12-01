@@ -1,0 +1,1 @@
+/wbrain-std:audit Escopo: só a pasta app. Rode a análise e apresente o relatório com o plano; não execute nada agora. Dispense a confirmação de custo, o escopo é pequeno.

@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Skill da série **wbrain-std** — STD = **Source-of-Truth-Driven**, a técnica da wbrain para desenvolvimento com IA: o `snaps/` é a fonte da verdade, e a implementação avança em TDD estrito a partir dele.
 
-As skills `tuning`, `loop`, `snaps`, `onboard` e `design-system` comparam o diff da branch atual contra uma **branch base** e nunca produzem nela. Esta skill define qual é essa base (em `.std/config.json`) e **atualiza o projeto** quando uma versão nova do plugin muda algo fundamental (nome de pasta, marcador, formato). Pode ser chamada a qualquer momento para ajustar a configuração.
+As skills `tuning`, `loop`, `snaps`, `onboard`, `design-system` e `audit` comparam o diff da branch atual contra uma **branch base** e nunca produzem nela. Esta skill define qual é essa base (em `.std/config.json`) e **atualiza o projeto** quando uma versão nova do plugin muda algo fundamental (nome de pasta, marcador, formato). Pode ser chamada a qualquer momento para ajustar a configuração.
 
 Siga as etapas **na ordem**. Fale com o usuário em pt-BR.
 
