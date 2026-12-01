@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.12.3
+- `init`: a guarda de base limpa passa a tolerar `.std/` e um `.gitignore` que contenha apenas `.std/` (o que a `config` cria), para a `init` poder rodar depois da `config`. Qualquer outra linha no `.gitignore` continua recusando. A cópia usa `mv -f` e o `.gitignore` do template já inclui `.std/`.
+
 ## 0.12.2
 - `loop`: o comportamento pós-aceite fica explícito. Com o aceite do plano, o agente executa a fatia inteira (etapas 6 a 9), tarefa por tarefa, sem pedir "posso continuar?" nem esperar o usuário mandar seguir. Só interrompe para perguntar quando há dúvida que dependa de decisão do tutor (ambiguidade que muda comportamento, conflito com `docs/`/`snaps/`, ação destrutiva ou fora do escopo, limite de tentativas); dúvida que o projeto resolve vira premissa registrada. Nova regra transversal "Após o aceite, execute até o fim", reforços nas etapas 5 e 6 e em Limites, e aviso no `templates/plan-summary.md`.
 

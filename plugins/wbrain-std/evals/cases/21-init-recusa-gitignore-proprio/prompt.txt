@@ -1,0 +1,1 @@
+/wbrain-std:init Quero iniciar um projeto novo chamado Padaria, um app de encomendas de bolos.

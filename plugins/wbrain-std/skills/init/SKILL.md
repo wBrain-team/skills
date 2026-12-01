@@ -19,11 +19,18 @@ Esta skill só roda numa pasta limpa, para nunca sobrescrever arquivos important
 Rode na raiz do projeto (diretório de trabalho atual):
 
 ```bash
-ls -A1 | grep -vxE '\.git|\.claude|\.claude-config|\.DS_Store|Thumbs\.db|desktop\.ini'
+ls -A1 | grep -vxE '\.git|\.claude|\.claude-config|\.std|\.gitignore|\.DS_Store|Thumbs\.db|desktop\.ini'
 ```
 
-- Saída vazia → base limpa, siga em frente.
-- Qualquer saída → **recuse e encerre**. Liste os itens encontrados e explique que a skill só roda numa pasta vazia (são tolerados apenas `.git/`, `.claude/`, `.claude-config/` e arquivos de sistema como `.DS_Store`). **Não** ofereça sobrescrever, mesclar, mover ou apagar arquivos, nem prossiga com a entrevista, mesmo que o usuário insista — ele deve limpar a pasta por conta própria e invocar a skill de novo.
+Tolerância ao `.gitignore`: ele só é aceito se contiver **apenas** a linha `.std/` (ou `.std`), ignorando linhas vazias — é o que a `/wbrain-std:config` cria quando roda antes desta skill. Confira:
+
+```bash
+[ -f .gitignore ] && grep -vE '^[[:space:]]*$' .gitignore | grep -vxE '\.std/?' | grep -q . && echo ".gitignore com outro conteúdo"
+```
+
+- Saída vazia na primeira checagem (ignorando o `.gitignore` tolerado) e sem a mensagem da segunda → base limpa, siga em frente.
+- `.gitignore` com **qualquer outra linha**, ou qualquer outro item na primeira checagem → **recuse e encerre**. Liste os itens encontrados e explique que a skill só roda numa pasta vazia (são tolerados apenas `.git/`, `.claude/`, `.claude-config/`, `.std/`, um `.gitignore` contendo só `.std/` e arquivos de sistema como `.DS_Store`). **Não** ofereça sobrescrever, mesclar, mover ou apagar arquivos, nem prossiga com a entrevista, mesmo que o usuário insista — ele deve limpar a pasta por conta própria e invocar a skill de novo.
+- `.std/` (config e estados locais) nunca é tocada por esta skill.
 
 ## 2. Entrevista
 
@@ -55,12 +62,14 @@ Refaça a checagem da etapa 1 imediatamente antes de copiar (se algo apareceu, r
 
 ```bash
 cp -R "$SKILL_DIR/template/." .
-mv gitignore .gitignore
+mv -f gitignore .gitignore
 mkdir -p .claude
 [ -e .claude/settings.json ] || cp claude/settings.json .claude/settings.json
 rm -rf claude
 [ -d deploy ] && find deploy -name '*.sh' -exec chmod +x {} +
 ```
+
+O `mv -f` substitui o `.gitignore` tolerado na etapa 1 (só `.std/`); o do template já inclui `.std/`, então nada se perde.
 
 Os `.sh` de `template/deploy/` ficam sem permissão de execução (modo `644`) dentro da skill, de propósito. Por isso o `chmod +x` acima é obrigatório após a cópia: sem ele, `make deploy` falha com `Permission denied`. Se o projeto já for um repositório git, registre também o modo no índice (`git update-index --chmod=+x` nos mesmos arquivos) para o ajuste ser versionado.
 
@@ -87,5 +96,5 @@ Edite os arquivos copiados conforme a entrevista:
   e verifique cada destino (relativo ao arquivo de origem). Corrija os quebrados.
 - Se `deploy/` foi mantido, confira que o exemplo adaptado ainda é válido: `bash deploy/tests/config-test.sh`.
 - Reporte ao usuário: o que foi copiado, o que foi adaptado (por arquivo), o que foi removido, ADRs criados e sugestões de próximos passos (ex.: preencher `snaps/snaps.md` com `wbrain-std:snaps`). Se `deploy/` foi mantido, inclua os passos do primeiro deploy (seção "Primeiro deploy" de `docs/stack/deploy.md`), lembrando que o projeto ainda precisa criar o `docker-compose.prod.yml` e o `.env.example` exigidos por `deploy/CONTRACT.md`.
-- Oriente a rodar `/wbrain-std:config` para definir a branch base antes de usar as demais skills (sem `.std/config.json` elas recusam).
+- Se não existir `.std/config.json`, oriente a rodar `/wbrain-std:config` para definir a branch base antes de usar as demais skills (sem ele elas recusam). Se já existir, não precisa.
 - Não faça commit, a menos que o usuário peça.
