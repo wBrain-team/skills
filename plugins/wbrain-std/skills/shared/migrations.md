@@ -16,6 +16,13 @@ Toda versão do plugin que exija mudança em projetos existentes **adiciona uma 
 
 ---
 
+## 0.13.0 — Padrão de mensagens de commit (guiada)
+
+- **Sintoma:** `docs/guidelines/git.md` existe e não tem a regra de idioma, de corpo, de breaking change e do trailer `Assisted-by` da seção "Conventional Commits".
+- **Ação:** não altere nada sozinho (o arquivo pode ter sido adaptado ao projeto, ou o projeto pode usar outra convenção). Mostre a seção nova de `${CLAUDE_PLUGIN_ROOT}/skills/init/template/docs/guidelines/git.md` e `${CLAUDE_PLUGIN_ROOT}/skills/shared/commits.md` e proponha incorporá-las, perguntando o idioma das mensagens e se o trailer `Assisted-by` fica ligado. Sem o arquivo, a entrada não se aplica. Sugira tratar com a `wbrain-std:loop`.
+- **Varrer:** nada.
+- **Falsos positivos:** projetos com convenção própria de commits (ela prevalece).
+
 ## 0.12.0 — Triagem de imagens por subagente na validação visual (guiada)
 
 - **Sintoma:** `docs/guidelines/visual-validation.md` existe e não tem a seção "Quem olha as imagens".

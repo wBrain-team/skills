@@ -249,7 +249,7 @@ Dispare um subagente `general-purpose` **somente leitura** (instrua-o a não edi
 ## 11. Commits e relatório
 
 - Commite apenas na branch atual (nunca na branch base).
-- Siga `docs/guidelines/git.md` (Conventional Commits: `<tipo>(escopo): descrição curta`). Faça commits granulares, um por tarefa coerente.
+- Siga `../shared/commits.md` (formato, idioma do tutor, granularidade) e `docs/guidelines/git.md` do projeto. Faça commits granulares, um por tarefa coerente.
 - Nunca use `--no-verify` e não faça push sem pedido.
 - Ao terminar, atualize o arquivo de estado: `status: concluído` e `commit de conclusão: <hash do HEAD>`.
 - Relatório final curto: o que mudou (por camada), testes criados/alterados e resultado da suíte, **evidência de TDD (vermelho confirmado) e números de cobertura** contra o mínimo (`../shared/tdd-e-cobertura.md`, seção 4), docs atualizados, commits feitos e **premissas assumidas** (com a sugestão de ajuste no snap para o tutor).

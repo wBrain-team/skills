@@ -143,7 +143,7 @@ Ao fim de cada tarefa ou grupo, aplique o mapa de documentação do plano:
 
 ## 9. Commits e relatório
 
-- Commite só na branch atual, seguindo `docs/guidelines/git.md` (Conventional Commits), em commits granulares. Nunca use `--no-verify` nem faça push sem pedido.
+- Commite só na branch atual, seguindo `../shared/commits.md` (formato, idioma do tutor, granularidade) e `docs/guidelines/git.md` do projeto, em commits granulares. Nunca use `--no-verify` nem faça push sem pedido.
 - Atualize o estado: `status: concluído` e `commit de conclusão: <hash>`.
 - Relatório curto: o que mudou por camada, testes e resultado da suíte, **evidência de TDD e números de cobertura** (`../shared/tdd-e-cobertura.md`, seção 4), `snaps/` e `docs/` atualizados, commits, premissas e **próximas fatias** sugeridas. Peça ao tutor que avalie a entrega.
 

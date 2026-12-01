@@ -113,7 +113,7 @@ Depois do código validado:
 
 1. Resuma o que foi criado (tokens, componentes, páginas, docs, snaps) e o que ficou em aberto. Inclua a **evidência de TDD** (vermelho confirmado por componente) e os **números de cobertura** contra o mínimo (`../shared/tdd-e-cobertura.md`, seção 4). Cite o que foi verificado visualmente (rotas, temas, tamanhos) e o que **não** foi.
 2. Liste as melhorias sugeridas e não adotadas, para o usuário considerar depois.
-3. Sugira a mensagem de commit e lembre que mudanças futuras de comportamento desses componentes seguem o fluxo `wbrain-std:snaps` → `wbrain-std:tuning` (ou esta skill, para componentes novos).
+3. Sugira a mensagem de commit no padrão de `../shared/commits.md` (sem commitar) e lembre que mudanças futuras de comportamento desses componentes seguem o fluxo `wbrain-std:snaps` → `wbrain-std:tuning` (ou esta skill, para componentes novos).
 
 ## Limites
 

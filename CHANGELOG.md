@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0
+- Novo `shared/commits.md`: padrão único de mensagens de commit para `loop`, `tuning`, `onboard` e `design-system` (quem commita e quem só sugere, formato `<tipo>(escopo): descrição`, presente do indicativo, ~72 caracteres, corpo com o porquê, `BREAKING CHANGE`, granularidade, proibições, trailer `Assisted-by: wbrain-std:<skill> <versão>` em vez de `Co-Authored-By`). O idioma é o do tutor (o que ele usa na conversa); o tipo fica em inglês. Convenção própria do projeto prevalece.
+- `docs/guidelines/git.md` do template ganha as regras resumidas; `design-system` passa a sugerir a mensagem nesse padrão; `onboard` pergunta o idioma e só pergunta convenção se o projeto já usa outra.
+- Projetos existentes precisam (guiado) incorporar ao `docs/guidelines/git.md` as regras novas de mensagem de commit e o trailer `Assisted-by`; a `config` lista a pendência.
+
 ## 0.12.3
 - `init`: a guarda de base limpa passa a tolerar `.std/` e um `.gitignore` que contenha apenas `.std/` (o que a `config` cria), para a `init` poder rodar depois da `config`. Qualquer outra linha no `.gitignore` continua recusando. A cópia usa `mv -f` e o `.gitignore` do template já inclui `.std/`.
 
