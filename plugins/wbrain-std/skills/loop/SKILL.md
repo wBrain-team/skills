@@ -1,7 +1,6 @@
 ---
 name: loop
-description: Conduz o desenvolvimento padrão de um pedido do tutor (nova feature, correção de bug, melhoria, refactor ou remoção) — entrevista o usuário para entender Contexto, Problema e Pedido, investiga o projeto com subagentes, fatia o trabalho, propõe um plano e, com o aceite, implementa em TDD, atualizando `docs/` e `snaps/`. Use apenas quando o usuário pedir explicitamente para rodar a loop wbrain-std.
-disable-model-invocation: true
+description: Conduz o desenvolvimento padrão de um pedido do tutor (nova feature, correção de bug, melhoria, refactor ou remoção) — entrevista o usuário para entender Contexto, Problema e Pedido, investiga o projeto com subagentes, fatia o trabalho, propõe um plano e, com o aceite, implementa em TDD, atualizando `docs/` e `snaps/`. Use apenas quando o usuário pedir explicitamente para rodar a loop wbrain-std ou quando a `wbrain-std:design-system` encaminhar o trabalho com um handoff em `.std/handoff/`; nunca por iniciativa própria.
 ---
 
 # wbrain-std:loop
@@ -73,13 +72,15 @@ Use o modelo em `templates/state.md`. A pasta `.std/` fica fora do git. Atualize
 
 - Rode `bash ${CLAUDE_PLUGIN_ROOT}/skills/shared/scripts/std-config.sh get base_branch`. Código `2` (sem `.std/config.json`) → **recuse e encerre**, orientando o tutor a rodar `/wbrain-std:config` para definir a branch base. Guarde o valor: ele é a **branch base** nas etapas seguintes.
 - Branch atual igual à base, `main`, `master` ou HEAD destacado → **não produza nada nela**. Proponha com `AskUserQuestion` um nome de branch no padrão de `docs/guidelines/git.md` (`feat/<descrição>`, `fix/<descrição>`, `chore/<descrição>`), com base no que o tutor já disse do pedido, e **crie a branch só com o ok** do tutor. Sem ok, a entrevista pode seguir, mas nada é gravado, nem o arquivo de estado; a branch volta a ser pedida antes do plano (etapa 5).
-- Alterações locais não commitadas → avise e pergunte se fazem parte do pedido antes de seguir.
+- Alterações locais não commitadas → avise e pergunte se fazem parte do pedido antes de seguir, **exceto** quando houver handoff da `design-system` (etapa 1): as alterações dele já fazem parte do pedido.
 
 ## 1. Retomada
 
 Só com a branch definida (etapa 0). Se `.std/loop/<branch>.md` existe, leia e retome da etapa registrada, sem refazer entrevista ou plano já aprovados. Se `status: concluído`, trate a conversa como etapa 10 (ajustes) ou, se o pedido for outro, como uma loop nova (mova o resumo anterior para **Histórico**).
 
 Sem arquivo → antes de criá-lo, confira o diff da branch contra a base (`git diff --name-only <base>...HEAD`, `git status --short`). Se ele tiver **só** alterações em `snaps/`, o tutor provavelmente já escreveu a mudança no snap: recomende a `wbrain-std:tuning`, que implementa exatamente esse diff, e explique em uma frase (na tuning o snap é a entrada; na loop, a saída). Só siga com a loop se o tutor preferir; nesse caso, as mudanças de snap entram como contexto da entrevista.
+
+**Handoff.** Se existir `.std/handoff/<branch>.md` (`/` da branch trocado por `__`; modelo em `../shared/templates/handoff.md`, deixado pela `design-system`), leia-o. Ele é a entrada da etapa 2: Contexto, Problema e Pedido vêm dele, as decisões listadas não são reperguntadas e o trabalho já feito na branch (sem commit) faz parte do pedido, não precisa de confirmação da guarda de alterações locais. Confirme o entendimento em uma frase e pergunte só o que faltar. Registre no estado que a origem é o handoff.
 
 Então crie o arquivo com `status: entrevista` e garanta `.std/` no `.gitignore`.
 

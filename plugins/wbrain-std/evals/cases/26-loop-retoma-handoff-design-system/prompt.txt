@@ -1,0 +1,1 @@
+/wbrain-std:loop Segue o encaminhamento da design-system: aplicar o novo componente na lista de pedidos.

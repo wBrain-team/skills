@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.0
+- Handoff `design-system` → `loop`: ao fechar, a `design-system` pergunta se o usuário quer aplicar os componentes nas telas dos apps (ou outra mudança de comportamento além do showcase). Em caso afirmativo, grava `.std/handoff/<branch>.md` (modelo em `shared/templates/handoff.md`: o que foi feito, decisões já tomadas, pedido) e aciona a `loop`. A `loop` lê o handoff na retomada (etapa 1): Contexto, Problema e Pedido vêm dele, decisões não são reperguntadas e o trabalho sem commit na branch faz parte do pedido.
+- A `loop` deixa de ter `disable-model-invocation`, para poder ser acionada pela `design-system`. A `description` restringe o uso a pedido explícito do usuário ou handoff; as demais skills continuam só por comando do usuário.
+- Eval `26-loop-retoma-handoff-design-system`. Sem migração: `.std/handoff/` é pasta nova, opcional e fora do git; nenhum formato existente muda.
+
 ## 0.14.1
 - Novo `shared/execucao.md`: motor comum de execução da `tuning` (etapas 7 a 11) e da `loop` (etapas 6 a 9) — ciclo TDD, tarefas sequenciais e paralelas em worktree, limites de tentativas, documentação técnica, validação final (suíte, cobertura, visual), revisão independente, commits e relatório. As duas skills passam a referenciá-lo e mantêm só o que é específico (a `tuning` não toca `snaps/`; a `loop` descreve o entregue e caça drift).
 - `tuning/review.md` passa a `shared/revisao.md` (usado por `tuning`, `loop` e `audit`).
