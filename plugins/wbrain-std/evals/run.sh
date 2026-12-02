@@ -21,7 +21,7 @@ for case_dir in "$here"/cases/*/; do
     || { failed+=("$name (setup)"); continue; }
 
   echo "▶ $name"
-  ( cd "$repo" && timeout "${EVAL_TIMEOUT:-900}" claude -p "$(cat "$case_dir/prompt.txt")" \
+  ( [ -f "$case_dir/env.sh" ] && source "$case_dir/env.sh"; cd "$repo" && timeout "${EVAL_TIMEOUT:-900}" claude -p "$(cat "$case_dir/prompt.txt")" \
       --plugin-dir "$plugin" --permission-mode acceptEdits \
       --allowedTools "Bash" "Read" "Write" "Edit" "Glob" "Grep" "Agent" "Skill" \
       --max-budget-usd "${EVAL_BUDGET:-3}" "${model_args[@]}" ) > "$out" 2>&1

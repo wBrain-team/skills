@@ -287,7 +287,30 @@ Antes de gravar código, `loop`, `tuning` e `design-system` verificam o ambiente
 
 ### Validação visual
 
-Quando a mudança toca a interface e o ambiente existe, `tuning` e `design-system` fazem a verificação com screenshots (`@playwright/test` contra um Playwright server remoto) e o agente abre as imagens e julga. Com muitas imagens, um subagente faz a triagem e o principal confere as suspeitas e uma amostra. Sem o ambiente, a skill declara que não foi possível validar.
+Quando a mudança toca a interface e o ambiente existe, `loop`, `tuning` e `design-system` fazem a verificação com screenshots (`@playwright/test` contra um Playwright server remoto) e o agente abre as imagens e julga. Com muitas imagens, um subagente faz a triagem e o principal confere as suspeitas e uma amostra. Sem o ambiente, a skill declara que não foi possível validar.
+
+**Variáveis de ambiente esperadas** (definidas no ambiente onde o agente roda, não no projeto):
+
+| Variável | Papel |
+|---|---|
+| `PW_TEST_CONNECT_WS_ENDPOINT` | Endereço do Playwright server remoto (ex.: `ws://playwright:3000/`). **É o sinal de que o recurso existe:** com ela, a validação visual é **obrigatória** em mudança de interface; sem ela, a skill diz no relatório que não foi possível. |
+| `PLAYWRIGHT_VERSION` | Versão do servidor. O `@playwright/test` do cliente é fixado **exatamente** nela (senão, erro `428`). |
+| `PW_TEST_CONNECT_EXPOSE_NETWORK` | Opcional. `*` faz o navegador remoto usar a rede do cliente, para acessar o app pelo nome do compose (ex.: `http://nginx:2381`). |
+| `PW_TEST_CONNECT_HEADERS` | Opcional. Cabeçalhos enviados na conexão. |
+
+Confira no terminal do agente: `echo $PW_TEST_CONNECT_WS_ENDPOINT $PLAYWRIGHT_VERSION`. As duas primeiras precisam estar preenchidas.
+
+**O que a skill faz com isso, e quando** (só em pedido que toca interface):
+
+1. **Checagem no começo.** Antes do plano, o agente principal roda no seu próprio shell `echo` das variáveis e confere a camada `e2e` do projeto. O resultado vira o estado `visual:`, gravado no arquivo de estado e no resumo do plano:
+   - `disponível`: `PW_TEST_CONNECT_WS_ENDPOINT` preenchida e camada presente. A validação visual é **obrigatória**.
+   - `camada ausente`: o endpoint existe, mas o projeto não tem o **cliente** (`src-frontend/e2e/`, serviço `e2e` do compose, alvo `make screenshot`). A montagem vira tarefa do plano, aprovada junto com ele, e cobre `loop`, `tuning` e `design-system`. Hoje a camada cobre apps sem login/dados.
+   - `indisponível`: sem endpoint. Nada é montado e o relatório diz que não foi possível.
+2. **Durante a implementação.** Com `disponível`, cada tarefa de interface termina com uma **captura rápida** (uma rota, um tamanho, um tema) que o agente abre antes da próxima tarefa.
+3. **No fim do ciclo.** A validação visual é a **última tarefa do plano**, depois de testes verdes, cobertura e lint: o mínimo de capturas (`make screenshot route=...`, claro/escuro; em layout, `sizes=all`), abrir as imagens, ler os sinais (erro de JS, `console.error`, requisição falha, overflow), corrigir e gerar de novo.
+4. **Relatório.** Traz sempre a linha de validação visual: `verificada` (rotas, temas, tamanhos e o que **não** foi verificado), `não possível` (com o motivo) ou `não se aplica`.
+
+Se uma skill não usou o Playwright, abra o arquivo de estado (`.std/loop/<branch>.md`) e veja o campo `visual:`. `indisponível` com a variável definida no host indica que ela não chega ao shell do agente. `camada ausente` indica que falta montar o cliente. Confira também se `docs/guidelines/visual-validation.md` e `docs/testing/visual.md` existem (projetos antigos podem não ter; rode `/wbrain-std:config`).
 
 ### Commits
 

@@ -2,6 +2,7 @@
 - status: em andamento | aguardando aprovação | bloqueado | concluído
 - plano aprovado: <data, quando aprovado>
 - trilha: curta | normal — <motivo>
+- visual: disponível | camada ausente | indisponível | não se aplica — <evidência: endpoint, camada e2e>
 - etapa atual: <n>
 - base: <ref usada no preflight>
 - fingerprint: <fingerprint do preflight>

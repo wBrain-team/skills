@@ -21,7 +21,8 @@ Caminhos relativos à pasta desta skill (`${CLAUDE_PLUGIN_ROOT}/skills/loop/`):
 - `../shared/revisao.md`: guia do subagente revisor (etapa 8).
 - `../shared/execucao.md`: motor de execução (etapas 6 a 9), comum com a tuning.
 - `../shared/tdd-e-cobertura.md`: TDD estrito e cobertura, com `docs/` como lei (etapas 6, 8 e 9).
-- `../shared/ambiente-docker.md`: verificação e montagem do ambiente Docker (etapa 5), e padrão de `node_modules` em volume.
+- `../shared/ambiente-docker.md`: verificação e montagem do ambiente Docker (etapa 5), disponibilidade do Playwright (seção 1.1, etapa 5), montagem da camada `e2e` (seção 4) e padrão de `node_modules` em volume.
+- `docs/guidelines/visual-validation.md` e `docs/testing/visual.md` (do projeto): processo e comandos da validação visual (etapas 6 e 8).
 - `bash ${CLAUDE_PLUGIN_ROOT}/skills/shared/scripts/check-doc-links.sh [caminho...]`: links internos quebrados em `docs/` e `snaps/`.
 - `bash ${CLAUDE_PLUGIN_ROOT}/skills/shared/scripts/snaps-coverage.sh [snap...]`: relação snap → testes pelo marcador `snap:`.
 
@@ -65,6 +66,7 @@ Use o modelo em `templates/state.md`. A pasta `.std/` fica fora do git. Atualize
 - Na implementação, rode só testes **pontuais** (um arquivo ou um teste). A **suíte completa** roda só na etapa 8.
 - **Testes sempre em série:** só o principal, ou um único subagente por vez, roda testes.
 - Limites de tentativas: os de `../shared/execucao.md` (10 por teste pontual, 5 na suíte completa); ao atingir um, pare, registre `status: bloqueado` e reporte.
+- **Interface = olhar a renderização.** Em pedido que toca tela, componente ou estilo, o Playwright (quando `visual: disponível`) é parte do trabalho, não um extra: captura rápida a cada tarefa de interface (etapa 6) e validação final (etapa 8). O estado `visual:` é decidido na etapa 5 e fica no arquivo de estado; releia-o ao começar as etapas 6 e 8.
 
 ## 0. Guarda de branch
 
@@ -115,6 +117,7 @@ Dispare um subagente `Plan` com o resumo da etapa 2, a fatia escolhida e os reto
 - em remoções, prever a retirada do código e dos testes obsoletos;
 - incluir a verificação do ambiente Docker de `../shared/ambiente-docker.md` (seção 1) e, se ele estiver ausente ou incompleto, ter como **tarefa 1** montá-lo (seção 2), antes de qualquer teste; o aceite do plano cobre essa tarefa;
 - trazer o **mapa de documentação**: arquivos de `snaps/` (documentação humana, comportamento) e de `docs/` (técnica) a criar, editar ou remover, incluindo os que podem ficar **desatualizados** pela mudança (drift);
+- **se o pedido toca interface**, trazer o estado `visual:` (`../shared/ambiente-docker.md`, seção 1.1), que **você (principal) verifica antes de disparar o `Plan`**, pelo Bash, e passa a ele no prompt. `disponível` → o plano tem, como **última tarefa**, a validação visual (`../shared/execucao.md`, seção 3) e marca as tarefas de interface que pedem captura rápida. `camada ausente` → **tarefa 1** (junto da do ambiente Docker) montar a camada `e2e` (seção 4), coberta pelo aceite; depois dela o estado vira `disponível`. `indisponível` → o resumo avisa que a validação visual não será possível. Registre no estado e no resumo;
 - terminar com dúvidas e premissas.
 
 Ainda na branch base (o tutor recusou a branch na etapa 0)? Peça a branch de novo antes de apresentar o plano; sem ela, entregue o resumo do entendimento e encerre.
@@ -124,6 +127,7 @@ Apresente o resumo com `templates/plan-summary.md`, registre `status: aguardando
 ## 6. Implementação
 
 Siga `../shared/execucao.md`, seção 1 (ciclo TDD, sequenciais e paralelizáveis, limites de tentativas).
+- Em tarefa de interface com `visual: disponível`, faça a **captura rápida** e abra a imagem antes da próxima tarefa (`../shared/execucao.md`, seção 1).
 - Marque cada tarefa no estado ao concluir e **passe direto para a próxima**, sem esperar o tutor. Ao fim das tarefas, siga para a etapa 7 e depois 8 e 9 sem pausa.
 - Ambiguidade nova que **mude comportamento** e não se resolva por `docs/`, `snaps/` ou pelo plano aprovado → pare e pergunte ao tutor (ver "Após o aceite, execute até o fim"). Qualquer outra dúvida vira premissa registrada.
 
@@ -141,7 +145,7 @@ Ao fim de cada tarefa ou grupo, aplique o mapa de documentação do plano:
 
 ## 9. Commits e relatório
 
-Siga `../shared/execucao.md`, seção 5. Acrescente ao relatório `snaps/` e `docs/` atualizados e as **próximas fatias** sugeridas, e peça ao tutor que avalie a entrega.
+Siga `../shared/execucao.md`, seção 5. Acrescente ao relatório `snaps/` e `docs/` atualizados, a **linha de validação visual** (`../shared/execucao.md`, seção 5) e as **próximas fatias** sugeridas, e peça ao tutor que avalie a entrega.
 
 ## 10. Ajustes pós-entrega
 

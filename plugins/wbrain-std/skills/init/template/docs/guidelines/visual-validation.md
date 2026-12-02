@@ -12,7 +12,7 @@ Antes de encerrar uma mudança **de interface**, o agente olha a renderização 
 
 ## Quando
 
-No **fim do ciclo**, depois de verde + cobertura + lint, e **só se a mudança toca interface**. É obrigatória quando o ambiente existe (`PW_TEST_CONNECT_WS_ENDPOINT`). Sem ele, o agente diz que **não foi possível**, nunca finge.
+No **fim do ciclo**, depois de verde + cobertura + lint, e **só se a mudança toca interface**. É obrigatória quando o ambiente existe (`PW_TEST_CONNECT_WS_ENDPOINT` preenchida e a camada `e2e` montada); se só a camada falta, o agente propõe montá-la. Sem o endpoint, o agente diz que **não foi possível**, nunca finge. Durante a implementação, cada tarefa de interface ganha uma **captura rápida** (uma rota, um tamanho, um tema) que o agente abre antes de seguir; ela não substitui a validação do fim.
 
 ## Como
 

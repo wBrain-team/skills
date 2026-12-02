@@ -3,6 +3,7 @@
 - plano aprovado: <data, quando aprovado>
 - etapa atual: <n>
 - classificação: feature | bug | melhoria | refactor | remoção
+- visual: disponível | camada ausente | indisponível | não se aplica — <evidência: endpoint, camada e2e>
 - commit de conclusão: <hash, só quando concluído>
 - bloqueio: <motivo resumido, só quando bloqueado>
 

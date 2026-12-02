@@ -151,6 +151,8 @@ Pelo diff, escolha **só as camadas afetadas** e dispare **um subagente `Explore
 - **jobs/integrações**: workers e serviços externos;
 - **infra/config**: Docker, variáveis de ambiente, Makefile. **Sempre** inclua a verificação do ambiente Docker de `../shared/ambiente-docker.md` (seção 1), limitada ao que o diff toca.
 
+Se o diff toca interface, **você (principal) verifica o estado `visual:`** (`../shared/ambiente-docker.md`, seção 1.1) pelo Bash e o registra no arquivo de estado; não delegue essa checagem, porque as variáveis são do shell do agente principal.
+
 Se a mudança for pequena e de uma camada só, dispare um único subagente. Teto de ~4.
 
 **Trilha curta:** um único subagente `Explore`, da camada afetada, que cobre também a etapa 4 (os docs relacionados entram no mesmo retorno).
@@ -184,6 +186,7 @@ Dispare um subagente `Plan` com o resumo do diff e os retornos das etapas 3 e 4.
 - em remoções, prever a retirada do código **e dos testes** obsoletos;
 - incluir a atualização de `docs/` (o que criar, atualizar ou remover);
 - se a verificação da etapa 3 achou o ambiente Docker ausente ou incompleto, ter como **tarefa 1** montá-lo (`../shared/ambiente-docker.md`, seção 2), antes de qualquer teste; o ok do plano na etapa 6 cobre essa tarefa;
+- se o diff toca interface: com `visual: disponível`, ter a validação visual como **última tarefa** e marcar as tarefas de interface que pedem captura rápida; com `camada ausente`, ter como **tarefa 1** montar a camada `e2e` (`../shared/ambiente-docker.md`, seção 4), coberta pelo ok do plano; com `indisponível`, avisar no resumo que não será possível (a trilha curta também checa);
 - dividir o trabalho em tarefas pequenas, marcando quais são **paralelizáveis** (arquivos disjuntos) e quais são **sequenciais**;
 - indicar, por tarefa, o **comando de teste pontual** que valida o progresso;
 - terminar com a seção **"Dúvidas/ambiguidades"**, separando **bloqueantes** de **premissas** (toleráveis, com a leitura adotada). Se houver bloqueantes → **guarda de ambiguidade**. As premissas seguem para a etapa 6.
@@ -206,7 +209,7 @@ Ao retomar com o mesmo fingerprint e o plano já aprovado, não pergunte de novo
 
 ## 7. Implementação
 
-Siga `../shared/execucao.md`, seção 1 (ciclo TDD, tarefas sequenciais e paralelizáveis, limites de tentativas). Todo teste de regra de negócio nasce com o marcador `snap:`.
+Siga `../shared/execucao.md`, seção 1 (ciclo TDD, tarefas sequenciais e paralelizáveis, captura rápida em tarefa de interface com `visual: disponível`, limites de tentativas). Todo teste de regra de negócio nasce com o marcador `snap:`.
 - Ao concluir cada tarefa, marque o checkbox no arquivo de estado e registre o resultado do teste pontual.
 - Se surgir uma ambiguidade durante a implementação → **guarda de ambiguidade** (classifique: tolerável vira premissa, bloqueante para).
 
@@ -216,7 +219,7 @@ Siga `../shared/execucao.md`, seção 2 (`docs/`, índices, ADR, links). `snaps/
 
 ## 9. Validação final
 
-Siga `../shared/execucao.md`, seção 3: suíte completa uma única vez, lint, cobertura contra os mínimos de `docs/` e, se a mudança toca interface, a validação visual (com a ressalva obrigatória de dizer no relatório o que não foi possível verificar). Respeite o limite de 5 rodadas.
+Siga `../shared/execucao.md`, seção 3: suíte completa uma única vez, lint, cobertura contra os mínimos de `docs/` e, se a mudança toca interface, a validação visual conforme o estado `visual:` do plano (com a ressalva obrigatória de dizer no relatório o que não foi possível verificar). Respeite o limite de 5 rodadas.
 
 ## 10. Revisão independente (subagente revisor)
 
@@ -225,4 +228,4 @@ Siga `../shared/execucao.md`, seção 4, passando ao revisor: a base do prefligh
 
 ## 11. Commits e relatório
 
-Siga `../shared/execucao.md`, seção 5. Acrescente ao relatório as **premissas assumidas**, com a sugestão de ajuste no snap para o tutor.
+Siga `../shared/execucao.md`, seção 5 (inclui a linha de validação visual). Acrescente ao relatório as **premissas assumidas**, com a sugestão de ajuste no snap para o tutor.

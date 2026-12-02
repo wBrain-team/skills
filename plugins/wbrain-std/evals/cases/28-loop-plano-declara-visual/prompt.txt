@@ -1,0 +1,1 @@
+/wbrain-std:loop Preciso mudar o visual da tela inicial do frontend: um cabeçalho fixo com o logotipo à esquerda e o menu à direita, responsivo. Faça nesta branch. Pode seguir direto para o plano, sem mais perguntas: considere o escopo fechado.

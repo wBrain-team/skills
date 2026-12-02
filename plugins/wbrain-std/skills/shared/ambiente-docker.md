@@ -14,6 +14,25 @@ Com um subagente `Explore` (retorno enxuto, ver `subagentes.md`), confira **só 
 
 Tudo certo → siga a skill. Registre em uma linha o que foi conferido.
 
+### 1.1 Disponibilidade do Playwright (validação visual)
+
+Vale para `loop`, `tuning` e `design-system`, **sempre que o pedido toca interface** (tela, componente, estilo, layout). Faça a checagem **você mesmo, no começo** (antes do plano), pelo Bash do agente:
+
+```bash
+echo "endpoint=${PW_TEST_CONNECT_WS_ENDPOINT:-} versao=${PLAYWRIGHT_VERSION:-}"
+ls src-frontend/e2e 2>/dev/null; grep -n '^screenshot' Makefile 2>/dev/null
+```
+
+Classifique em **um** de três estados e registre-o no arquivo de estado (`visual: ...`) e no resumo do plano:
+
+| Estado | Condição | O que fazer |
+|---|---|---|
+| `disponível` | `PW_TEST_CONNECT_WS_ENDPOINT` preenchida **e** camada de cliente presente (`src-frontend/e2e/`, serviço `e2e` no compose, alvo `make screenshot`) | A validação visual é **obrigatória**: entra no plano como tarefa final, e a captura rápida de cada tarefa de interface é feita durante a implementação (`execucao.md`, seções 1 e 3). |
+| `camada ausente` | Endpoint preenchido, mas falta o cliente (ou o alvo `make screenshot`) | Propor **montar a camada** (seção 4) como tarefa do plano, aprovada junto com ele (na `design-system`, via `AskUserQuestion`, como o ambiente na seção 2). Só com o ok do tutor; depois, o estado vira `disponível`. |
+| `indisponível` | `PW_TEST_CONNECT_WS_ENDPOINT` vazia | Não monte nada. Se a variável aparece em `.env`, no `docker-compose` ou no `AGENTS.md`, mas não no shell do agente, **pergunte uma vez** ao tutor se o recurso deveria estar ativo. O relatório diz que a validação visual **não foi possível** e por quê. |
+
+`PLAYWRIGHT_VERSION` vazia com o endpoint preenchido não rebaixa o estado: descubra a versão pela seção 4.3 ao montar ou conectar. A checagem **não** vale para pedidos sem interface; nesses, o estado é `não se aplica`.
+
 ## 2. Ambiente ausente ou incompleto: propor montar
 
 Não grave nada ainda. Mostre no chat o que falta. Em `tuning` e `loop`, montar o ambiente vira a **primeira tarefa do plano**, aprovada junto com ele (as opções abaixo aparecem no resumo do plano). Na `design-system`, proponha com `AskUserQuestion`:
@@ -60,8 +79,8 @@ Regras:
 
 Camada de **testes de navegador** com `@playwright/test` (TypeScript), usada pela validação visual e pelas jornadas E2E (processo em `docs/guidelines/visual-validation.md`, detalhes em `docs/testing/visual.md`). O navegador roda num **Playwright server remoto** (container separado, fora do projeto); o projeto só tem o **cliente**. Só monte esta camada com o ok do usuário, fora da branch base e sem tocar em `deploy/`.
 
-**Pergunte ao usuário antes de montar:**
-- Existe `PW_TEST_CONNECT_WS_ENDPOINT` no ambiente? (ex.: `ws://playwright:3000/`). Sem ele, a camada não é montada e as skills declaram que a validação visual não foi possível.
+**Antes de montar, leia o ambiente (seção 1.1) e pergunte só o que faltar:**
+- `PW_TEST_CONNECT_WS_ENDPOINT` (ex.: `ws://playwright:3000/`): leia `echo $PW_TEST_CONNECT_WS_ENDPOINT`. Sem ele, a camada não é montada e as skills declaram que a validação visual não foi possível.
 - Qual a **versão do servidor** Playwright? **Leia `PLAYWRIGHT_VERSION` do ambiente** (`echo $PLAYWRIGHT_VERSION`): ela indica a versão disponível e é a fonte da versão exata do cliente. Só se a variável não existir, pergunte ou descubra pela mensagem do erro 428 de uma conexão de teste (seção 4.3).
 - Qual o **nome do nginx e a porta** no compose (ex.: `http://nginx:2381`)?
 

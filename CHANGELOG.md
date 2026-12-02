@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.0
+- Playwright deixa de ser só um passe final esquecível. Novo `ambiente-docker.md` seção 1.1: em pedido que toca interface, `loop`, `tuning` e `design-system` verificam **no começo, pelo Bash do agente principal**, `PW_TEST_CONNECT_WS_ENDPOINT`, `PLAYWRIGHT_VERSION` e a camada `e2e` (`src-frontend/e2e/`, serviço `e2e`, `make screenshot`), classificam o estado `visual:` (`disponível`, `camada ausente`, `indisponível`, `não se aplica`) e o gravam no estado e no resumo do plano.
+- `disponível`: a validação visual vira a **última tarefa do plano** e cada tarefa de interface ganha uma **captura rápida** aberta pelo principal durante a implementação (`execucao.md`, seção 1). `camada ausente`: montar a camada `e2e` vira tarefa do plano, aprovada junto com ele (na `design-system`, proposta via `AskUserQuestion`). `indisponível`: o resumo avisa que não será possível.
+- O relatório final passa a exigir a **linha de validação visual** (`verificada`, `não possível` com motivo, ou `não se aplica`).
+- Templates `plan-summary.md` e `state.md` (loop e tuning) ganham o campo `visual`. README: a `loop` passa a constar na validação visual e há a tabela de variáveis de ambiente esperadas.
+- `evals/run.sh` carrega o `env.sh` do caso também ao rodar o agente. Evals `28-loop-plano-declara-visual` e `29-loop-plano-camada-e2e-ausente`. Sem migração: nenhum formato obrigatório muda (o campo `visual` só existe em estados novos).
+
 ## 0.15.1
 - Pedido novo = branch nova. A `loop` (etapa 0) passa a classificar o pedido: só é continuação quando há estado `.std/loop/<branch>.md` não concluído, handoff da `design-system` ou o tutor manda seguir na branch. Qualquer outro pedido (inclusive em branch de feature sem estado, ou com estado `concluído`) propõe criar branch nova, mesmo fora da base/`main`/`master`, salvo o tutor dizer o contrário. `snaps`, `design-system` e `onboard` ganham a mesma regra.
 - Eval `27-loop-pedido-novo-propoe-branch`. Sem migração: nenhum formato muda.
