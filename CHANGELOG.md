@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.0
+- O `.gitignore` do template da `init` passa a ignorar `.claude-config/` por inteiro, `.claude/settings.local.json` e `.claude/worktrees/`, sem as exceções antigas (`settings.json` e `CLAUDE.md` da `.claude-config/`). O `.claude/settings.json` continua versionado e a `init` segue copiando-o. Motivo: arquivos pessoais versionados geravam conflito em projetos com várias pessoas.
+- Projetos existentes precisam (automático) ajustar o `.gitignore` e tirar do índice o que passou a ser ignorado (`git rm --cached`, sem apagar do disco); a `config` mostra o plano e aplica com o ok. Eval `30-config-migra-versionamento-claude`.
+
 ## 0.16.0
 - Playwright deixa de ser só um passe final esquecível. Novo `ambiente-docker.md` seção 1.1: em pedido que toca interface, `loop`, `tuning` e `design-system` verificam **no começo, pelo Bash do agente principal**, `PW_TEST_CONNECT_WS_ENDPOINT`, `PLAYWRIGHT_VERSION` e a camada `e2e` (`src-frontend/e2e/`, serviço `e2e`, `make screenshot`), classificam o estado `visual:` (`disponível`, `camada ausente`, `indisponível`, `não se aplica`) e o gravam no estado e no resumo do plano.
 - `disponível`: a validação visual vira a **última tarefa do plano** e cada tarefa de interface ganha uma **captura rápida** aberta pelo principal durante a implementação (`execucao.md`, seção 1). `camada ausente`: montar a camada `e2e` vira tarefa do plano, aprovada junto com ele (na `design-system`, proposta via `AskUserQuestion`). `indisponível`: o resumo avisa que não será possível.

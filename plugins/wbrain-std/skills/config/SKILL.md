@@ -64,6 +64,7 @@ Nada é gravado antes da confirmação do resumo ("base: `<base>`. Posso gravar?
 2. Para cada entrada pendente, **em ordem cronológica**, detecte o sintoma no projeto. Sem sintomas em nenhuma entrada → diga que o projeto já está atualizado e vá à etapa 4.
 3. Para as entradas **automáticas** com sintoma, monte o plano **completo** e mostre-o antes de qualquer alteração:
    - **estrutura:** renomeações (`git mv`) com origem e destino;
+   - **versionamento:** ajustes no `.gitignore` e arquivos a tirar do índice (`git rm --cached`, que mantém o arquivo no disco), quando a entrada pedir; mostre as linhas a trocar e os arquivos afetados;
    - **conteúdo:** a varredura obrigatória das referências aos termos antigos, **no projeto inteiro** (não só nos arquivos renomeados): `AGENTS.md` e `CLAUDE.md` da raiz, `README.md`, `docs/**`, `snaps/**` (índice e links), `.claude/settings.json`, `.gitignore`, `Makefile`, scripts, CI e testes. Use `grep -rnIE` com os termos da entrada, excluindo os falsos positivos documentados nela. Liste arquivo, linha e a troca proposta (amostra do diff; agrupe por arquivo se for longo);
    - **ambiguidades:** ocorrências que podem ser falso positivo vão numa lista separada para o usuário decidir; na dúvida, não altere.
 4. Aplique **só com o ok** do usuário. Mudanças de conteúdo respeitam gênero e número (ex.: "os snapshots" → "os snaps"). Não apague nem reescreva conteúdo do usuário além das trocas listadas.

@@ -16,6 +16,14 @@ Toda versão do plugin que exija mudança em projetos existentes **adiciona uma 
 
 ---
 
+## 0.17.0 — Versionamento de `.claude/` e `.claude-config/` (automática)
+
+- **Sintoma:** `git ls-files` lista algo em `.claude-config/`, `.claude/settings.local.json` ou `.claude/worktrees/`; ou o `.gitignore` não tem alguma das linhas `.claude-config/`, `.claude/settings.local.json`, `.claude/worktrees/`; ou tem as exceções antigas (`!.claude-config/settings.json`, `!.claude-config/CLAUDE.md`).
+- **Ação:** no `.gitignore`, troque `.claude-config/*` e as exceções `!.claude-config/...` por `.claude-config/`, e acrescente `.claude/settings.local.json` e `.claude/worktrees/` (aceite variações equivalentes já presentes, como `.claude-config`). Tire do índice o que estiver rastreado nesses caminhos com `git rm --cached` (o arquivo **permanece no disco**). Não apague arquivos, não mexa no conteúdo de `.claude/settings.json` e não commite.
+- **Manter versionado:** `.claude/settings.json` (config compartilhada). Se uma linha do `.gitignore` o ignora (ex.: `.claude/`), aponte como ambiguidade para o usuário decidir.
+- **Varrer:** nada.
+- **Falsos positivos:** projetos que, de propósito, versionam `.claude-config/` (raro); pergunte antes de tirar do índice.
+
 ## 0.13.0 — Padrão de mensagens de commit (guiada)
 
 - **Sintoma:** `docs/guidelines/git.md` existe e não tem a regra de idioma, de corpo, de breaking change e do trailer `Assisted-by` da seção "Conventional Commits".
