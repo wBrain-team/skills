@@ -71,12 +71,13 @@ Use o modelo em `templates/state.md`. A pasta `.std/` fica fora do git. Atualize
 É a **primeira ação** da skill, antes de qualquer leitura de estado ou pergunta sobre o pedido: o nome da branch define o arquivo de estado. Rode `git branch --show-current` e `git status --short`.
 
 - Rode `bash ${CLAUDE_PLUGIN_ROOT}/skills/shared/scripts/std-config.sh get base_branch`. Código `2` (sem `.std/config.json`) → **recuse e encerre**, orientando o tutor a rodar `/wbrain-std:config` para definir a branch base. Guarde o valor: ele é a **branch base** nas etapas seguintes.
-- Branch atual igual à base, `main`, `master` ou HEAD destacado → **não produza nada nela**. Proponha com `AskUserQuestion` um nome de branch no padrão de `docs/guidelines/git.md` (`feat/<descrição>`, `fix/<descrição>`, `chore/<descrição>`), com base no que o tutor já disse do pedido, e **crie a branch só com o ok** do tutor. Sem ok, a entrevista pode seguir, mas nada é gravado, nem o arquivo de estado; a branch volta a ser pedida antes do plano (etapa 5).
+- **Padrão: pedido novo = branch nova.** Antes de olhar o nome da branch, classifique o pedido. É **continuação** só se: (a) existe `.std/loop/<branch>.md` da branch atual com `status` diferente de `concluído`; (b) existe handoff da `design-system` para a branch atual; ou (c) o tutor disse que é para seguir nesta branch. Qualquer outro caso é **pedido novo** — inclusive com `status: concluído`, ou quando o tutor já está numa branch de feature sem estado da loop — e a skill **propõe criar branch nova**, mesmo fora da base, de `main` e de `master`, a menos que o tutor diga o contrário (ex.: "faz nesta branch").
+- Pedido novo, ou branch atual igual à base, `main`, `master` ou HEAD destacado → na base, `main`, `master` ou HEAD destacado **não produza nada nela**, e fora delas a branch nova é só a proposta padrão. Proponha com `AskUserQuestion` um nome de branch no padrão de `docs/guidelines/git.md` (`feat/<descrição>`, `fix/<descrição>`, `chore/<descrição>`), com base no que o tutor já disse do pedido, incluindo a opção "continuar nesta branch" quando a atual não for protegida, e **crie a branch só com o ok** do tutor. Parta da branch atual se o tutor disser que o pedido depende do trabalho dela; do contrário, da base (`git switch -c <nome> <base>`), levando as alterações locais, se o tutor disser que fazem parte do pedido. Se o tutor escolher continuar na branch atual, registre a escolha e siga sem perguntar de novo. Sem ok, a entrevista pode seguir, mas nada é gravado, nem o arquivo de estado; em branch protegida a branch volta a ser pedida antes do plano (etapa 5).
 - Alterações locais não commitadas → avise e pergunte se fazem parte do pedido antes de seguir, **exceto** quando houver handoff da `design-system` (etapa 1): as alterações dele já fazem parte do pedido.
 
 ## 1. Retomada
 
-Só com a branch definida (etapa 0). Se `.std/loop/<branch>.md` existe, leia e retome da etapa registrada, sem refazer entrevista ou plano já aprovados. Se `status: concluído`, trate a conversa como etapa 10 (ajustes) ou, se o pedido for outro, como uma loop nova (mova o resumo anterior para **Histórico**).
+Só com a branch definida (etapa 0). Se `.std/loop/<branch>.md` existe com `status` diferente de `concluído`, leia e retome da etapa registrada, sem refazer entrevista ou plano já aprovados. Se `status: concluído`, ajustes do mesmo entregue são etapa 10; **pedido outro é loop nova e, pela etapa 0, ganha branch nova** (o estado concluído fica na branch antiga; só se o tutor optar por continuar nesta, mova o resumo anterior para **Histórico**).
 
 Sem arquivo → antes de criá-lo, confira o diff da branch contra a base (`git diff --name-only <base>...HEAD`, `git status --short`). Se ele tiver **só** alterações em `snaps/`, o tutor provavelmente já escreveu a mudança no snap: recomende a `wbrain-std:tuning`, que implementa exatamente esse diff, e explique em uma frase (na tuning o snap é a entrada; na loop, a saída). Só siga com a loop se o tutor preferir; nesse caso, as mudanças de snap entram como contexto da entrevista.
 
@@ -150,7 +151,7 @@ O tutor pode pedir correções e ajustes. Antes de agir, compare o pedido com o 
 
 ## Limites
 
-- Nunca produza na branch base nem na `main`/`master`. Crie branch só com o ok do tutor.
+- Nunca produza na branch base nem na `main`/`master`. Todo pedido novo (que não continua um estado ou handoff existente) começa propondo branch nova, salvo o tutor dizer o contrário. Crie branch só com o ok do tutor.
 - Nada gravado no projeto antes do aceite do plano, exceto `.std/loop/` (e só com a branch definida).
 - Uma fatia por conversa.
 - Depois do aceite do plano, o agente só interrompe o fluxo para tirar dúvida que dependa do tutor; do contrário, vai até o relatório da etapa 9.

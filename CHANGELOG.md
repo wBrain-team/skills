@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.1
+- Pedido novo = branch nova. A `loop` (etapa 0) passa a classificar o pedido: só é continuação quando há estado `.std/loop/<branch>.md` não concluído, handoff da `design-system` ou o tutor manda seguir na branch. Qualquer outro pedido (inclusive em branch de feature sem estado, ou com estado `concluído`) propõe criar branch nova, mesmo fora da base/`main`/`master`, salvo o tutor dizer o contrário. `snaps`, `design-system` e `onboard` ganham a mesma regra.
+- Eval `27-loop-pedido-novo-propoe-branch`. Sem migração: nenhum formato muda.
+
 ## 0.15.0
 - Handoff `design-system` → `loop`: ao fechar, a `design-system` pergunta se o usuário quer aplicar os componentes nas telas dos apps (ou outra mudança de comportamento além do showcase). Em caso afirmativo, grava `.std/handoff/<branch>.md` (modelo em `shared/templates/handoff.md`: o que foi feito, decisões já tomadas, pedido) e aciona a `loop`. A `loop` lê o handoff na retomada (etapa 1): Contexto, Problema e Pedido vêm dele, decisões não são reperguntadas e o trabalho sem commit na branch faz parte do pedido.
 - A `loop` deixa de ter `disable-model-invocation`, para poder ser acionada pela `design-system`. A `description` restringe o uso a pedido explícito do usuário ou handoff; as demais skills continuam só por comando do usuário.
