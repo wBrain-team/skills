@@ -2,9 +2,9 @@ memory
 __pycache__
 node_modules/
 workspace
-.claude-config/*
-!.claude-config/settings.json
-!.claude-config/CLAUDE.md
+.claude-config/
+.claude/settings.local.json
+.claude/worktrees/
 .env
 scheduled_tasks.lock
 .coverage

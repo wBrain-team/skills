@@ -1,2 +1,4 @@
-.claude-config
+.claude-config/
+.claude/settings.local.json
+.claude/worktrees/
 reference/
