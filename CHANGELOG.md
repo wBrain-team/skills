@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.1
+- Branch nova: em todas as skills que propõem branch (`loop`, `tuning`, `snaps`, `design-system`, `onboard`, `audit`), a opção recomendada é criá-la **a partir da branch atual** (`git switch -c <nome>`); outra origem (ex.: a base) só a pedido do tutor.
+- `shared/execucao.md` (seção 5) passa a citar explicitamente, para `loop` e `tuning`, o trailer `Assisted-by` e a proibição de `Co-Authored-By`, mesmo que o harness sugira a linha. Sem migração para projetos existentes.
+
 ## 0.17.0
 - O `.gitignore` do template da `init` passa a ignorar `.claude-config/` por inteiro, `.claude/settings.local.json` e `.claude/worktrees/`, sem as exceções antigas (`settings.json` e `CLAUDE.md` da `.claude-config/`). O `.claude/settings.json` continua versionado e a `init` segue copiando-o. Motivo: arquivos pessoais versionados geravam conflito em projetos com várias pessoas.
 - Projetos existentes precisam (automático) ajustar o `.gitignore` e tirar do índice o que passou a ser ignorado (`git rm --cached`, sem apagar do disco); a `config` mostra o plano e aplica com o ok. Eval `30-config-migra-versionamento-claude`.

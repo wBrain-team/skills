@@ -95,7 +95,7 @@ Sem aprovação de nada → encerre com `status: concluído` e o relatório. É 
 
 ## 5. Execução (só os itens aprovados)
 
-1. **Branch.** Branch atual igual à base, `main`, `master` ou HEAD destacado → proponha com `AskUserQuestion` `chore/audit-<AAAA-MM-DD>` (ou o padrão de `docs/guidelines/git.md`) e **crie só com o ok**. Sem ok, encerre. Árvore suja → peça ao tutor que resolva antes.
+1. **Branch.** Branch atual igual à base, `main`, `master` ou HEAD destacado → proponha com `AskUserQuestion` `chore/audit-<AAAA-MM-DD>` (ou o padrão de `docs/guidelines/git.md`) e **crie só com o ok**, **a partir da branch atual** (`git switch -c <nome>`, a opção recomendada). Sem ok, encerre. Árvore suja → peça ao tutor que resolva antes.
 2. **Ambiente e linha de base.** Verifique o Docker (`../shared/ambiente-docker.md`, seção 1; ausente, a tarefa 1 é montá-lo, e o aceite do plano a cobre). Rode **uma vez** a suíte completa, o lint e a cobertura e registre os números no estado: é a **linha de base**. Se já estiver vermelha, **não execute itens de código**: reporte ao tutor (só itens de `docs/` e `snaps/` seguem).
 3. **Por tarefa** do plano aprovado, na ordem de prioridade, com os itens de `decisão` já resolvidos:
    - **Rede de segurança primeiro.** Antes de refatorar, a área precisa de testes de comportamento **verdes** que protejam o que vai mudar; se faltam, escreva-os **antes** (testes de caracterização, com marcador `snap:` quando exprimem regra de um snap) e confirme que passam no código atual. Depois refatore e confirme que **continuam verdes**.

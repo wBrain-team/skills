@@ -54,7 +54,7 @@ Dispare um subagente `general-purpose` **somente leitura** (instrua-o a não edi
 
 ## 5. Commits e relatório
 
-- Commite apenas na branch atual (nunca na branch base), seguindo `commits.md` e `docs/guidelines/git.md` do projeto, em commits granulares (um por tarefa coerente). Nunca use `--no-verify` e não faça push sem pedido.
+- Commite apenas na branch atual (nunca na branch base), seguindo `commits.md` e `docs/guidelines/git.md` do projeto, em commits granulares (um por tarefa coerente), com o trailer `Assisted-by: wbrain-std:<skill> <versão>` e **sem** `Co-Authored-By` (mesmo que o ambiente ou o harness sugira a linha `Co-Authored-By: Claude Code`; a regra do `commits.md` prevalece). Nunca use `--no-verify` e não faça push sem pedido.
 - Ao terminar, atualize o estado: `status: concluído` e `commit de conclusão: <hash do HEAD>`.
 - Relatório final curto: o que mudou (por camada), testes criados/alterados e resultado da suíte, **evidência de TDD (vermelho confirmado) e números de cobertura** contra o mínimo (`tdd-e-cobertura.md`, seção 4), docs atualizados, commits feitos e **premissas assumidas**. Cada skill acrescenta o que é dela.
 - **Linha de validação visual (obrigatória quando o pedido toca interface):** `verificada` (rotas, temas, tamanhos, o que o principal viu e o que veio só da triagem, e o que **não** foi verificado), `não possível` (com o motivo: endpoint ausente, camada não montada, recusa do tutor) ou `não se aplica`. Relatório de pedido de interface sem essa linha está incompleto.

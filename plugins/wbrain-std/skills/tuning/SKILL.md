@@ -96,12 +96,12 @@ bash ${CLAUDE_PLUGIN_ROOT}/skills/tuning/scripts/preflight.sh
 
 O script cobre esta etapa e a próxima.
 
-- Se ele sair com código `1` por branch base/`main`/`master` ou HEAD destacado → **não produza nada nela**. Proponha com `AskUserQuestion` um nome de branch no padrão de `docs/guidelines/git.md` (`feat/<descrição>`, `fix/<descrição>`, `chore/<descrição>`), com base nos snaps alterados, e **crie a branch só com o ok** do tutor; depois rode o preflight de novo. Sem ok, encerre: a tuning não tem o que fazer sem produzir.
+- Se ele sair com código `1` por branch base/`main`/`master` ou HEAD destacado → **não produza nada nela**. Proponha com `AskUserQuestion` um nome de branch no padrão de `docs/guidelines/git.md` (`feat/<descrição>`, `fix/<descrição>`, `chore/<descrição>`), com base nos snaps alterados, e **crie a branch só com o ok** do tutor, **a partir da branch atual** (`git switch -c <nome>`, recomendada); depois rode o preflight de novo. Sem ok, encerre: a tuning não tem o que fazer sem produzir.
   - As alterações locais em `snaps/` acompanham a branch nova. Se as mudanças de snap já foram **commitadas na branch base**, a branch nova não as enxerga no diff: explique e oriente o tutor a movê-las para a branch (ou a indicar a base com `--base`).
 - Código `1` por outro motivo (não é repositório git, base configurada inexistente, base inválida) → reporte o erro e encerre. Se a mensagem for `CONFIG AUSENTE` (sem `.std/config.json`), oriente o tutor a rodar `/wbrain-std:config`.
 - Código `4` → **recuse e encerre**. A tuning só roda numa branch cujo diff contra a branch base é **apenas de `snaps/`**: assim, tudo o que ela implementa vem do snap, e trabalho de outra origem (código manual, uma `wbrain-std:loop`, a `wbrain-std:design-system`) não se mistura ao escopo. O preflight lista os arquivos fora de `snaps/`. Oriente o tutor conforme o caso, sem mover nem desfazer nada por conta própria:
   - **o trabalho fora de `snaps/` está pronto** → integrá-lo à branch base primeiro e então rodar a tuning numa branch nova, a partir da base atualizada, só com as mudanças de snap;
-  - **as mudanças de snap são independentes desse trabalho** → levá-las para uma branch nova a partir da base (ex.: `git switch -c feat/<descrição> <base>` e trazer só `snaps/`) e rodar a tuning lá;
+  - **as mudanças de snap são independentes desse trabalho** → levá-las para uma branch nova (a partir da branch atual, como recomendado; ou da base, se o tutor preferir: `git switch -c feat/<descrição> <base>`, trazendo só `snaps/`) e rodar a tuning lá;
   - **o pedido é continuar o trabalho desta branch** → usar a `wbrain-std:loop`, que conduz pedidos em linguagem natural e mantém `snaps/` coerente com o código.
 
   A exceção é uma tuning já em andamento na branch (arquivo de estado existe): o código fora de `snaps/` é dela, e o preflight não recusa.
