@@ -16,6 +16,20 @@ Toda versão do plugin que exija mudança em projetos existentes **adiciona uma 
 
 ---
 
+## 0.18.0 — Regras do `AGENTS.md`: exceção da fonte da verdade e proibição de `Co-Authored-By` (automática)
+
+Duas correções no `AGENTS.md`, cada uma só se o sintoma estiver presente. Em ambas, compare com `${CLAUDE_PLUGIN_ROOT}/skills/init/template/AGENTS.md`, preserve o resto do arquivo e o estilo do projeto, e aplique com o ok do usuário.
+
+**A. Exceção da fonte da verdade para skills que escrevem snaps**
+- **Sintoma:** `AGENTS.md` tem a regra de que o agente não modifica a `fonte da verdade` (ou `snaps/`) sem aprovação do tutor e **não** tem a exceção para skill que orienta a escrita em `snaps/`.
+- **Ação:** logo após essa regra, acrescente a linha de recuo de duas casas, igual à do template: `Exceção: se a skill em execução orienta expressamente a escrita em `snaps/`, o agente está autorizado a escrevê-los, dentro dos limites e do consentimento que essa skill define.` Mantenha o estilo da regra do projeto (ex.: "NUNCA deve modificar"). Se a regra estiver reescrita de forma que a exceção não encaixe, mostre o trecho do template e peça ao usuário para decidir onde entra. Sem a regra, não se aplica.
+- **Falsos positivos:** projetos que, de propósito, proíbem qualquer escrita em `snaps/` por agente (pergunte antes).
+
+**B. Proibição explícita de `Co-Authored-By` nos commits**
+- **Sintoma:** `AGENTS.md` sem uma regra que proíba `Co-Authored-By` nas mensagens de commit (a menção só em `docs/guidelines/git.md` não basta: o `AGENTS.md` é lido primeiro).
+- **Ação:** acrescente ao `AGENTS.md` a seção "Commits" do template (antes de "Documentação", ou ao fim se não houver). Se o projeto já tiver uma seção de commits ou git no `AGENTS.md`, incorpore as duas linhas nela em vez de duplicar. Se o projeto **usa** `Co-Authored-By` de propósito (convenção própria), pergunte antes.
+- **Varrer:** nada; `CLAUDE.md` que contradiga a regra deve apenas ser apontado ao usuário.
+
 ## 0.17.0 — Versionamento de `.claude/` e `.claude-config/` (automática)
 
 - **Sintoma:** `git ls-files` lista algo em `.claude-config/`, `.claude/settings.local.json` ou `.claude/worktrees/`; ou o `.gitignore` não tem alguma das linhas `.claude-config/`, `.claude/settings.local.json`, `.claude/worktrees/`; ou tem as exceções antigas (`!.claude-config/settings.json`, `!.claude-config/CLAUDE.md`).

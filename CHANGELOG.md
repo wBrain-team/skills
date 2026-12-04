@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.0
+- O `AGENTS.md` do template da `init` ganha uma exceção à regra da `fonte da verdade`: se a skill em execução orienta expressamente a escrita em `snaps/` (como a `snaps`), o agente está autorizado a escrevê-los, dentro dos limites e do consentimento que a skill define. As demais skills (ex.: `tuning`) seguem sem tocar em `snaps/`.
+- O `AGENTS.md` do template ganha a seção "Commits" com a proibição explícita de `Co-Authored-By` (e de outras linhas de atribuição de ferramenta) nas mensagens de commit, que prevalece sobre sugestões do ambiente, e com o trailer `Assisted-by`.
+- Projetos existentes precisam (automático) acrescentar a exceção e a seção "Commits" ao `AGENTS.md`; a `config` mostra o plano e aplica com o ok. Eval `31-config-migra-regras-agents`.
+
 ## 0.17.1
 - Branch nova: em todas as skills que propõem branch (`loop`, `tuning`, `snaps`, `design-system`, `onboard`, `audit`), a opção recomendada é criá-la **a partir da branch atual** (`git switch -c <nome>`); outra origem (ex.: a base) só a pedido do tutor.
 - `shared/execucao.md` (seção 5) passa a citar explicitamente, para `loop` e `tuning`, o trailer `Assisted-by` e a proibição de `Co-Authored-By`, mesmo que o harness sugira a linha. Sem migração para projetos existentes.
